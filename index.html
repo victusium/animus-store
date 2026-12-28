@@ -1127,6 +1127,291 @@
       transform: translateX(-50%) translateY(0);
     }
 
+
+    /* 4-column tabs & bottom nav */
+    .section-tabs {
+      grid-template-columns: repeat(4, 1fr);
+    }
+    .tab-btn {
+      font-size: 10.5px;
+      gap: 4px;
+      padding: 10px 3px;
+    }
+    .bottom-nav {
+      grid-template-columns: repeat(4, 1fr);
+    }
+    .bnav-btn {
+      font-size: 9.5px;
+    }
+    .admin-icon-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border: 1px solid var(--border);
+      background: rgba(17, 17, 17, 0.85);
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .admin-icon-btn:hover,
+    .admin-icon-btn.logged-in {
+      border-color: var(--text);
+      color: var(--text);
+      background: var(--surface-elevated);
+    }
+
+    /* Order Status & Rate Button */
+    .status-badge.done {
+      background: var(--text);
+      color: var(--bg);
+      border-color: var(--text);
+      font-weight: 600;
+    }
+    .status-badge.rejected {
+      border-color: #555555;
+      color: var(--text-muted);
+    }
+    .order-actions {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid #1d1d1d;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .admin-status-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+    .mini-btn {
+      padding: 7px 6px;
+      background: transparent;
+      border: 1px solid #2e2e2e;
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .mini-btn:hover,
+    .mini-btn.active {
+      border-color: var(--text);
+      color: var(--text);
+      background: #171717;
+    }
+
+    /* Reviews Section */
+    .review-summary-card {
+      padding: 18px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+    .rating-big {
+      font-family: var(--font-display);
+      font-size: 36px;
+      font-weight: 700;
+      line-height: 1;
+    }
+    .rating-sub {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--text-muted);
+      margin-top: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+    .stars-display {
+      display: inline-flex;
+      gap: 4px;
+      align-items: center;
+    }
+    .stars-display svg {
+      width: 16px;
+      height: 16px;
+    }
+    .review-form-card {
+      padding: 16px;
+      background: var(--surface);
+      border: 1px solid #303030;
+      margin-bottom: 18px;
+    }
+    .review-locked-box {
+      padding: 16px;
+      background: #080808;
+      border: 1px dashed #2e2e2e;
+      margin-bottom: 18px;
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+    .star-picker {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .star-pick-btn {
+      width: 40px;
+      height: 40px;
+      background: #0d0d0d;
+      border: 1px solid #2d2d2d;
+      color: #555555;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    .star-pick-btn.active {
+      border-color: #ffffff;
+      color: #ffffff;
+      background: #1a1a1a;
+    }
+    .star-pick-btn svg {
+      width: 20px;
+      height: 20px;
+    }
+    .field-textarea {
+      width: 100%;
+      min-height: 82px;
+      padding: 11px 12px;
+      background: #0d0d0d;
+      border: 1px solid #2f2f2f;
+      color: var(--text);
+      font-family: var(--font-body);
+      font-size: 13px;
+      line-height: 1.45;
+      resize: vertical;
+      outline: none;
+    }
+    .field-textarea:focus {
+      border-color: var(--text);
+    }
+    .emoji-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 8px 0 12px;
+    }
+    .emoji-chip {
+      width: 32px;
+      height: 32px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: #0e0e0e;
+      border: 1px solid #262626;
+      font-size: 16px;
+      cursor: pointer;
+      transition: border-color 0.14s ease, background 0.14s ease;
+    }
+    .emoji-chip:hover {
+      border-color: #ffffff;
+      background: #1c1c1c;
+    }
+    .review-card {
+      padding: 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      margin-bottom: 12px;
+    }
+    .review-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+    .review-author {
+      font-family: var(--font-display);
+      font-size: 14px;
+      font-weight: 600;
+    }
+    .review-meta {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+    .review-body {
+      font-size: 13px;
+      color: #eaeaea;
+      line-height: 1.5;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .admin-reply-box {
+      margin-top: 12px;
+      padding: 10px 12px;
+      background: #111111;
+      border-left: 2px solid #ffffff;
+    }
+    .admin-reply-head {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 4px;
+      flex-wrap: wrap;
+    }
+    .admin-name {
+      font-family: var(--font-display);
+      font-size: 12px;
+      font-weight: 700;
+      color: #ffffff;
+    }
+    .admin-tag {
+      padding: 1px 6px;
+      background: #ffffff;
+      color: #000000;
+      font-family: var(--font-mono);
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .admin-reply-text {
+      font-size: 12px;
+      color: #dcdcdc;
+      line-height: 1.45;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .review-admin-actions {
+      margin-top: 10px;
+      display: flex;
+      gap: 8px;
+    }
+    .admin-banner {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      padding: 9px 12px;
+      margin-bottom: 14px;
+      background: #121212;
+      border: 1px solid #ffffff;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.05em;
+    }
+    .admin-banner.show {
+      display: flex;
+    }
+    .inline-reply-editor {
+      margin-top: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
     @media (max-width: 360px) {
       .hero-title { font-size: 24px; }
       .star-card.wide { flex-direction: column; align-items: stretch; }
@@ -1158,6 +1443,12 @@
           <button type="button" class="lang-btn" data-lang="ru">RU</button>
           <button type="button" class="lang-btn" data-lang="en">EN</button>
         </div>
+        <button type="button" id="admin-login-trigger" class="admin-icon-btn" title="Admin login" aria-label="Admin login">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="4" y="11" width="16" height="10" />
+            <path d="M8 11V7a4 4 0 0 1 8 0v4" />
+          </svg>
+        </button>
         <a class="admin-pill" href="https://t.me/Animus52Hz" target="_blank" rel="noopener noreferrer">
           <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <path d="M22 2L11 13" />
@@ -1177,6 +1468,11 @@
       <h1 class="hero-title">Premium &amp; Stars</h1>
       <p id="hero-subtitle" class="hero-subtitle">Admin offline bo'lganda ham istalgan vaqtda narxlarni ko'rib, to'lov qilib buyurtma qoldiring.</p>
     </section>
+
+    <div id="admin-banner" class="admin-banner">
+      <span><strong>Asror Kholbekov</strong> <span class="admin-tag" style="margin-left:6px;">ADMIN</span></span>
+      <button type="button" id="admin-logout-btn" class="mini-btn">Chiqish</button>
+    </div>
 
     <!-- Segmented Tabs -->
     <nav class="section-tabs" aria-label="Bo'limlar">
@@ -1201,6 +1497,12 @@
         </svg>
         <span id="tab-orders-label">Buyurtmam</span>
         <span id="order-badge" class="tab-count" style="display:none;">0</span>
+      </button>
+      <button type="button" class="tab-btn" data-tab="reviews">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+        </svg>
+        <span id="tab-reviews-label">Izohlar</span>
       </button>
     </nav>
 
@@ -1251,6 +1553,17 @@
       </div>
       <div id="orders-container"></div>
     </section>
+
+    <!-- REVIEWS VIEW -->
+    <section id="view-reviews" class="view-panel">
+      <div class="section-head">
+        <h2 id="reviews-heading">Izohlar va baholar</h2>
+        <span id="reviews-count-label">0 ta</span>
+      </div>
+      <div id="review-summary" class="review-summary-card"></div>
+      <div id="review-form-slot"></div>
+      <div id="reviews-list"></div>
+    </section>
   </main>
 
   <!-- Fixed Bottom Nav -->
@@ -1274,6 +1587,12 @@
         <line x1="8" y1="13" x2="16" y2="13" />
       </svg>
       <span id="bnav-orders-label">Buyurtmam</span>
+    </button>
+    <button type="button" class="bnav-btn" data-tab="reviews">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+      </svg>
+      <span id="bnav-reviews-label">Izohlar</span>
     </button>
   </nav>
 
@@ -1425,9 +1744,40 @@
     </div>
   </div>
 
+  <!-- ADMIN LOGIN MODAL -->
+  <div id="admin-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="admin-modal-title">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <span id="admin-modal-title" class="modal-title">Admin kirish</span>
+        <button type="button" id="close-admin-modal-btn" class="icon-close" aria-label="Yopish">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+      <div class="field-group">
+        <label id="admin-user-label" class="field-label" for="admin-user-input">Login</label>
+        <input id="admin-user-input" class="field-input" type="text" autocomplete="username" />
+      </div>
+      <div class="field-group">
+        <label id="admin-pass-label" class="field-label" for="admin-pass-input">Parol</label>
+        <input id="admin-pass-input" class="field-input" type="password" autocomplete="current-password" />
+      </div>
+      <div id="admin-login-error" class="field-error"></div>
+      <button type="button" id="admin-submit-login-btn" class="btn-primary" style="margin-top:8px;">Kirish</button>
+    </div>
+  </div>
+
   <script>
     const CONFIG = {
       ADMIN_USERNAME: '@Animus52Hz',
+      ADMIN_DISPLAY_NAME: 'Asror Kholbekov',
+      // ADMIN LOGIN SOZLAMALARI (xohlagancha o'zgartirishingiz mumkin):
+      ADMIN_LOGIN: 'asror',
+      ADMIN_PASS: 'animus2026',
+      // Agar Telegram ID ingizni kiritsangiz, botga kirganingizda avtomatik login oynasini taklif qiladi:
+      ADMIN_TG_ID: '',
       ADMIN_CHAT_ID: '',
       BOT_TOKEN: '',
       CARDS: {
@@ -1435,8 +1785,12 @@
         humo: { label: 'Humo', number: '9860120163237163', formatted: '9860 1201 6323 7163' }
       },
       STORAGE_KEY: 'animus_store_orders_v1',
+      REVIEWS_KEY: 'animus_store_reviews_v1',
+      ADMIN_SESSION_KEY: 'animus_store_admin_v1',
       LANG_KEY: 'animus_store_lang_v1'
     };
+
+    const REVIEW_EMOJIS = ['⭐', '🔥', '👍', '❤️', '💯', '🚀', '✨', '👏', '🤝', '💎', '🙏', '😊'];
 
     const I18N = {
       uz: {
@@ -1444,6 +1798,7 @@
         eyebrow: 'Avtomatik Buyurtma Tizimi',
         subtitle: "Admin offline bo'lganda ham istalgan vaqtda narxlarni ko'rib, to'lov qilib buyurtma qoldiring.",
         tabOrders: 'Buyurtmam',
+        tabReviews: 'Izohlar',
         premiumCount: '5 ta tarif',
         starsCount: '9 ta paket',
         filterAll: 'Barchasi',
@@ -1454,11 +1809,39 @@
         premiumInfo: "Har bir buyurtma to'g'ridan-to'g'ri Adminga yuboriladi. Chek tekshirilgach, Premium akkauntingizga olib beriladi.",
         starsInfo: "Stars paketlari to'lov cheki tasdiqlanganidan so'ng ko'rsatilgan telefon raqami yoki username bo'yicha yuboriladi.",
         ordersHeading: 'Mening buyurtmalarim',
+        reviewsHeading: 'Izohlar va baholar',
         countSuffix: 'ta',
         emptyTitle: "Hozircha buyurtma yo'q",
         emptyDesc: "Premium yoki Stars bo'limidan kerakli tarifni tanlab buyurtma bering. Barcha ma'lumotlar shu yerda saqlanadi.",
         viewPremium: "Premium ko'rish",
         statusPending: 'Kutilmoqda',
+        statusApproved: 'Tasdiqlandi',
+        statusDone: 'Yakunlandi',
+        statusRejected: 'Rad etildi',
+        rateServiceBtn: 'Xizmatni baholang',
+        alreadyRated: 'Baholangan',
+        reviewLocked: "Izoh va 5 yulduzli bahoni faqat buyurtmasi Yakunlangan holatiga o'tgan xaridorlar qoldira oladi.",
+        reviewFormTitle: 'Xizmatni baholang',
+        reviewPlaceholder: 'Xizmat haqida fikringizni yozing...',
+        submitReviewBtn: 'Izoh qoldirish',
+        errReviewStar: 'Iltimos, 1 dan 5 gacha yulduzcha tanlang.',
+        errReviewText: 'Iltimos, qisqa izoh yozing.',
+        noReviewsTitle: "Hozircha izohlar yo'q",
+        noReviewsDesc: "Yakunlangan buyurtmalardan so'ng birinchi bo'lib fikr qoldiring.",
+        replyBtn: 'Javob berish',
+        deleteBtn: "O'chirish",
+        replyPlaceholder: 'Admin javobini yozing...',
+        sendReplyBtn: 'Yuborish',
+        cancelBtn: 'Bekor qilish',
+        adminTitle: 'Admin kirish',
+        adminUserLabel: 'Login',
+        adminPassLabel: 'Parol',
+        adminLoginBtn: 'Kirish',
+        adminLogoutBtn: 'Chiqish',
+        adminErr: "Login yoki parol noto'g'ri.",
+        adminLoggedIn: 'Admin rejimiga kirildi',
+        adminLoggedOut: 'Admin rejimidan chiqildi',
+        avgLabel: "o'rtacha baho",
         keyPackage: 'Paket',
         keyAmount: 'Summa',
         keyPhone: 'Telefon raqam',
@@ -1497,6 +1880,9 @@
         toastCopied: 'Karta raqami nusxalandi',
         toastCopyFail: "Nusxalab bo'lmadi",
         toastOrdered: 'Buyurtma qabul qilindi',
+        toastStatusUpdated: 'Holat yangilandi',
+        toastReviewSaved: 'Rahmat, izohingiz saqlandi',
+        toastReplySaved: 'Admin javobi saqlandi',
         badgeStandard: 'Oddiy',
         badgeBoost: '3x boost',
         plans: {
@@ -1512,6 +1898,7 @@
         eyebrow: 'Система автозаказов',
         subtitle: 'Даже когда админ офлайн, вы можете в любое время посмотреть цены, оплатить и оформить заказ.',
         tabOrders: 'Заказы',
+        tabReviews: 'Отзывы',
         premiumCount: '5 тарифов',
         starsCount: '9 пакетов',
         filterAll: 'Все',
@@ -1522,11 +1909,39 @@
         premiumInfo: 'Каждый заказ отправляется напрямую Админу. После проверки чека Premium будет активирован на вашем аккаунте.',
         starsInfo: 'Пакеты Stars отправляются по указанному номеру телефона или username после подтверждения чека.',
         ordersHeading: 'Мои заказы',
+        reviewsHeading: 'Отзывы и оценки',
         countSuffix: 'шт.',
         emptyTitle: 'Заказов пока нет',
         emptyDesc: 'Выберите нужный тариф в разделе Premium или Stars и оформите заказ. Все данные сохранятся здесь.',
         viewPremium: 'Смотреть Premium',
         statusPending: 'Ожидает',
+        statusApproved: 'Подтверждён',
+        statusDone: 'Завершён',
+        statusRejected: 'Отклонён',
+        rateServiceBtn: 'Оценить сервис',
+        alreadyRated: 'Оценено',
+        reviewLocked: 'Оставить отзыв и оценку 5 звёзд могут только покупатели с завершённым заказом.',
+        reviewFormTitle: 'Оценить сервис',
+        reviewPlaceholder: 'Напишите свой отзыв о сервисе...',
+        submitReviewBtn: 'Оставить отзыв',
+        errReviewStar: 'Выберите оценку от 1 до 5 звёзд.',
+        errReviewText: 'Напишите короткий отзыв.',
+        noReviewsTitle: 'Отзывов пока нет',
+        noReviewsDesc: 'После завершения заказа станьте первым, кто оставит отзыв.',
+        replyBtn: 'Ответить',
+        deleteBtn: 'Удалить',
+        replyPlaceholder: 'Напишите ответ админа...',
+        sendReplyBtn: 'Отправить',
+        cancelBtn: 'Отмена',
+        adminTitle: 'Вход админа',
+        adminUserLabel: 'Логин',
+        adminPassLabel: 'Пароль',
+        adminLoginBtn: 'Войти',
+        adminLogoutBtn: 'Выйти',
+        adminErr: 'Неверный логин или пароль.',
+        adminLoggedIn: 'Вход в режим админа выполнен',
+        adminLoggedOut: 'Выход из режима админа',
+        avgLabel: 'средняя оценка',
         keyPackage: 'Пакет',
         keyAmount: 'Сумма',
         keyPhone: 'Телефон',
@@ -1565,6 +1980,9 @@
         toastCopied: 'Номер карты скопирован',
         toastCopyFail: 'Не удалось скопировать',
         toastOrdered: 'Заказ принят',
+        toastStatusUpdated: 'Статус обновлён',
+        toastReviewSaved: 'Спасибо, отзыв сохранён',
+        toastReplySaved: 'Ответ админа сохранён',
         badgeStandard: 'Обычный',
         badgeBoost: '3x boost',
         plans: {
@@ -1580,6 +1998,7 @@
         eyebrow: 'Automated Order System',
         subtitle: 'Browse prices, pay by card, and place your order anytime — even while the admin is offline.',
         tabOrders: 'Orders',
+        tabReviews: 'Reviews',
         premiumCount: '5 plans',
         starsCount: '9 packs',
         filterAll: 'All',
@@ -1590,11 +2009,39 @@
         premiumInfo: 'Every order is sent directly to the Admin. Once your receipt is verified, Premium will be activated on your account.',
         starsInfo: 'Stars packs are delivered to the provided phone number or username after payment verification.',
         ordersHeading: 'My Orders',
+        reviewsHeading: 'Reviews & Ratings',
         countSuffix: '',
         emptyTitle: 'No orders yet',
         emptyDesc: 'Choose a plan from Premium or Stars to place your first order. All order history is stored here.',
         viewPremium: 'Browse Premium',
         statusPending: 'Pending',
+        statusApproved: 'Approved',
+        statusDone: 'Completed',
+        statusRejected: 'Rejected',
+        rateServiceBtn: 'Rate Service',
+        alreadyRated: 'Rated',
+        reviewLocked: 'Only customers with a Completed order can leave a 5-star rating and review.',
+        reviewFormTitle: 'Rate Service',
+        reviewPlaceholder: 'Share your thoughts about the service...',
+        submitReviewBtn: 'Post Review',
+        errReviewStar: 'Please choose a rating from 1 to 5 stars.',
+        errReviewText: 'Please write a short review.',
+        noReviewsTitle: 'No reviews yet',
+        noReviewsDesc: 'Be the first to share a review once your order is completed.',
+        replyBtn: 'Reply',
+        deleteBtn: 'Delete',
+        replyPlaceholder: 'Write admin reply...',
+        sendReplyBtn: 'Send',
+        cancelBtn: 'Cancel',
+        adminTitle: 'Admin Login',
+        adminUserLabel: 'Login',
+        adminPassLabel: 'Password',
+        adminLoginBtn: 'Sign In',
+        adminLogoutBtn: 'Sign Out',
+        adminErr: 'Invalid login or password.',
+        adminLoggedIn: 'Admin mode enabled',
+        adminLoggedOut: 'Signed out of admin mode',
+        avgLabel: 'average rating',
         keyPackage: 'Package',
         keyAmount: 'Amount',
         keyPhone: 'Phone number',
@@ -1633,6 +2080,9 @@
         toastCopied: 'Card number copied',
         toastCopyFail: 'Could not copy',
         toastOrdered: 'Order received',
+        toastStatusUpdated: 'Status updated',
+        toastReviewSaved: 'Thanks, your review was saved',
+        toastReplySaved: 'Admin reply saved',
         badgeStandard: 'Standard',
         badgeBoost: '3x boost',
         plans: {
@@ -1675,6 +2125,11 @@
       receiptDataUrl: '',
       currentStep: 1,
       orders: loadOrders(),
+      reviews: loadReviews(),
+      isAdmin: loadAdminSession(),
+      selectedRating: 5,
+      reviewDraftOrderId: '',
+      replyingReviewId: '',
       tgUser: null
     };
 
@@ -1701,9 +2156,95 @@
     }
 
     function saveLang(lang) {
+      try { localStorage.setItem(CONFIG.LANG_KEY, lang); } catch (e) {}
+    }
+
+    function loadOrders() {
       try {
-        localStorage.setItem(CONFIG.LANG_KEY, lang);
+        const raw = localStorage.getItem(CONFIG.STORAGE_KEY);
+        const parsed = raw ? JSON.parse(raw) : [];
+        return Array.isArray(parsed) ? parsed.map(function (o) {
+          if (!o.status) o.status = 'pending';
+          return o;
+        }) : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveOrders() {
+      try { localStorage.setItem(CONFIG.STORAGE_KEY, JSON.stringify(state.orders)); } catch (e) {}
+    }
+
+    function loadReviews() {
+      try {
+        const raw = localStorage.getItem(CONFIG.REVIEWS_KEY);
+        const parsed = raw ? JSON.parse(raw) : [];
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveReviews() {
+      try { localStorage.setItem(CONFIG.REVIEWS_KEY, JSON.stringify(state.reviews)); } catch (e) {}
+    }
+
+    function loadAdminSession() {
+      try { return localStorage.getItem(CONFIG.ADMIN_SESSION_KEY) === '1'; } catch (e) { return false; }
+    }
+
+    function saveAdminSession(flag) {
+      try {
+        if (flag) localStorage.setItem(CONFIG.ADMIN_SESSION_KEY, '1');
+        else localStorage.removeItem(CONFIG.ADMIN_SESSION_KEY);
       } catch (e) {}
+    }
+
+    function syncStatusFromUrl() {
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const oid = params.get('order_id');
+        const st = params.get('status');
+        if (!oid || !st) return;
+        const normalizedId = oid.startsWith('#') ? oid : '#' + oid;
+        const allowed = ['pending', 'approved', 'done', 'rejected'];
+        if (!allowed.includes(st)) return;
+
+        let changed = false;
+        state.orders.forEach(function (ord) {
+          if (ord.id === normalizedId) {
+            ord.status = st;
+            changed = true;
+          }
+        });
+        if (changed) {
+          saveOrders();
+          state.activeTab = st === 'done' ? 'reviews' : 'orders';
+          if (st === 'done') {
+            state.reviewDraftOrderId = normalizedId;
+          }
+          showToast(t('toastStatusUpdated'));
+        }
+      } catch (e) {}
+    }
+
+    function statusMeta(status) {
+      if (status === 'approved') return { label: t('statusApproved'), cls: 'approved' };
+      if (status === 'done') return { label: t('statusDone'), cls: 'done' };
+      if (status === 'rejected') return { label: t('statusRejected'), cls: 'rejected' };
+      return { label: t('statusPending'), cls: '' };
+    }
+
+    function starRowSvg(rating) {
+      let out = '<span class="stars-display">';
+      for (let i = 1; i <= 5; i++) {
+        const fill = i <= rating ? '#ffffff' : 'none';
+        const stroke = i <= rating ? '#ffffff' : '#555555';
+        out += '<svg viewBox="0 0 24 24" fill="' + fill + '" stroke="' + stroke + '" stroke-width="2"><polygon points="12 2 15.1 8.3 22 9.3 17 14.1 18.2 21 12 17.8 5.8 21 7 14.1 2 9.3 8.9 8.3 12 2"/></svg>';
+      }
+      out += '</span>';
+      return out;
     }
 
     function premiumSvg(isBoost) {
@@ -1737,22 +2278,6 @@
       return String(str || '').replace(/[&<>"']/g, function (c) {
         return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
       });
-    }
-
-    function loadOrders() {
-      try {
-        const raw = localStorage.getItem(CONFIG.STORAGE_KEY);
-        const parsed = raw ? JSON.parse(raw) : [];
-        return Array.isArray(parsed) ? parsed : [];
-      } catch (e) {
-        return [];
-      }
-    }
-
-    function saveOrders() {
-      try {
-        localStorage.setItem(CONFIG.STORAGE_KEY, JSON.stringify(state.orders));
-      } catch (e) {}
     }
 
     let toastTimer = null;
@@ -1794,6 +2319,11 @@
       document.body.removeChild(ta);
     }
 
+    function updateAdminUI() {
+      document.getElementById('admin-banner').classList.toggle('show', state.isAdmin);
+      document.getElementById('admin-login-trigger').classList.toggle('logged-in', state.isAdmin);
+    }
+
     function applyLanguage(lang) {
       if (!I18N[lang]) return;
       state.lang = lang;
@@ -1808,6 +2338,8 @@
       document.getElementById('hero-subtitle').textContent = t('subtitle');
       document.getElementById('tab-orders-label').textContent = t('tabOrders');
       document.getElementById('bnav-orders-label').textContent = t('tabOrders');
+      document.getElementById('tab-reviews-label').textContent = t('tabReviews');
+      document.getElementById('bnav-reviews-label').textContent = t('tabReviews');
       document.getElementById('premium-count-label').textContent = t('premiumCount');
       document.getElementById('stars-count-label').textContent = t('starsCount');
       document.getElementById('filter-all').textContent = t('filterAll');
@@ -1815,6 +2347,12 @@
       document.getElementById('premium-info-text').textContent = t('premiumInfo');
       document.getElementById('stars-info-text').textContent = t('starsInfo');
       document.getElementById('orders-heading').textContent = t('ordersHeading');
+      document.getElementById('reviews-heading').textContent = t('reviewsHeading');
+      document.getElementById('admin-modal-title').textContent = t('adminTitle');
+      document.getElementById('admin-user-label').textContent = t('adminUserLabel');
+      document.getElementById('admin-pass-label').textContent = t('adminPassLabel');
+      document.getElementById('admin-submit-login-btn').textContent = t('adminLoginBtn');
+      document.getElementById('admin-logout-btn').textContent = t('adminLogoutBtn');
 
       document.getElementById('step-label-1').textContent = t('step1');
       document.getElementById('step-label-2').textContent = t('step2');
@@ -1853,9 +2391,11 @@
 
       document.getElementById('modal-title').textContent = state.currentStep === 4 ? t('modalDone') : t('modalOrder');
 
+      updateAdminUI();
       renderPremium();
       renderStars();
       renderOrders();
+      renderReviews();
     }
 
     function initTelegram() {
@@ -1868,6 +2408,9 @@
         if (typeof tg.setBackgroundColor === 'function') tg.setBackgroundColor('#000000');
         if (tg.initDataUnsafe && tg.initDataUnsafe.user) {
           state.tgUser = tg.initDataUnsafe.user;
+          if (CONFIG.ADMIN_TG_ID && String(state.tgUser.id) === String(CONFIG.ADMIN_TG_ID) && !state.isAdmin) {
+            openAdminModal();
+          }
         }
       } catch (e) {}
     }
@@ -1931,6 +2474,12 @@
       }).join('');
     }
 
+    function hasCompletedUnreviewedOrder() {
+      return state.orders.filter(function (o) {
+        return o.status === 'done' && !o.reviewed;
+      });
+    }
+
     function renderOrders() {
       const container = document.getElementById('orders-container');
       const badge = document.getElementById('order-badge');
@@ -1961,18 +2510,27 @@
           </div>
         `;
         const goBtn = document.getElementById('go-premium-empty');
-        if (goBtn) {
-          goBtn.addEventListener('click', function () { switchTab('premium'); });
-        }
+        if (goBtn) goBtn.addEventListener('click', function () { switchTab('premium'); });
         return;
       }
 
       container.innerHTML = state.orders.map(function (ord) {
+        const meta = statusMeta(ord.status || 'pending');
+        const showRate = ord.status === 'done' && !ord.reviewed;
+        const showRated = ord.status === 'done' && ord.reviewed;
+        const adminControls = state.isAdmin ? `
+          <div class="admin-status-row">
+            <button type="button" class="mini-btn set-status-btn ${ord.status === 'pending' ? 'active' : ''}" data-oid="${escapeHtml(ord.id)}" data-status="pending">${escapeHtml(t('statusPending'))}</button>
+            <button type="button" class="mini-btn set-status-btn ${ord.status === 'done' ? 'active' : ''}" data-oid="${escapeHtml(ord.id)}" data-status="done">${escapeHtml(t('statusDone'))}</button>
+            <button type="button" class="mini-btn set-status-btn ${ord.status === 'rejected' ? 'active' : ''}" data-oid="${escapeHtml(ord.id)}" data-status="rejected">${escapeHtml(t('statusRejected'))}</button>
+          </div>
+        ` : '';
+
         return `
           <article class="order-card">
             <div class="order-top">
               <span class="order-id">${escapeHtml(ord.id)}</span>
-              <span class="status-badge">${escapeHtml(t('statusPending'))}</span>
+              <span class="status-badge ${meta.cls}">${escapeHtml(meta.label)}</span>
             </div>
             <div class="order-row">
               <span class="order-key">${escapeHtml(t('keyPackage'))}</span>
@@ -2007,6 +2565,122 @@
               <span class="order-val">${escapeHtml(ord.createdAt)}</span>
             </div>
             ${ord.receiptIsImage && ord.receiptDataUrl ? `<img class="order-receipt-thumb" src="${ord.receiptDataUrl}" alt="Receipt" />` : ''}
+            ${(showRate || showRated || state.isAdmin) ? `
+              <div class="order-actions">
+                ${showRate ? `<button type="button" class="btn-primary open-rate-btn" data-oid="${escapeHtml(ord.id)}">${escapeHtml(t('rateServiceBtn'))}</button>` : ''}
+                ${showRated ? `<div style="font-family:var(--font-mono);font-size:10px;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.08em;">${escapeHtml(t('alreadyRated'))}</div>` : ''}
+                ${adminControls}
+              </div>
+            ` : ''}
+          </article>
+        `;
+      }).join('');
+    }
+
+    function renderReviews() {
+      const count = state.reviews.length;
+      document.getElementById('reviews-count-label').textContent = t('countSuffix') ? count + ' ' + t('countSuffix') : String(count);
+
+      // Summary card
+      const avg = count ? (state.reviews.reduce(function (s, r) { return s + Number(r.rating || 0); }, 0) / count) : 0;
+      document.getElementById('review-summary').innerHTML = `
+        <div>
+          <div class="rating-big">${avg.toFixed(1)}</div>
+          <div class="rating-sub">${escapeHtml(t('avgLabel'))}</div>
+        </div>
+        <div style="text-align:right;">
+          ${starRowSvg(Math.round(avg))}
+          <div class="rating-sub">${count} ${escapeHtml(t('tabReviews'))}</div>
+        </div>
+      `;
+
+      // Form slot: unlocked ONLY if buyer has a Completed (done) unreviewed order
+      const eligible = hasCompletedUnreviewedOrder();
+      const formSlot = document.getElementById('review-form-slot');
+      if (eligible.length > 0) {
+        const activeOrd = eligible.find(function (o) { return o.id === state.reviewDraftOrderId; }) || eligible[0];
+        state.reviewDraftOrderId = activeOrd.id;
+
+        let starButtons = '';
+        for (let i = 1; i <= 5; i++) {
+          starButtons += `
+            <button type="button" class="star-pick-btn ${i <= state.selectedRating ? 'active' : ''}" data-star="${i}" aria-label="${i}">
+              <svg viewBox="0 0 24 24" fill="${i <= state.selectedRating ? '#ffffff' : 'none'}" stroke="currentColor" stroke-width="2">
+                <polygon points="12 2 15.1 8.3 22 9.3 17 14.1 18.2 21 12 17.8 5.8 21 7 14.1 2 9.3 8.9 8.3 12 2" />
+              </svg>
+            </button>`;
+        }
+
+        const emojiChips = REVIEW_EMOJIS.map(function (em) {
+          return `<button type="button" class="emoji-chip" data-emoji="${em}">${em}</button>`;
+        }).join('');
+
+        formSlot.innerHTML = `
+          <div class="review-form-card">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+              <strong style="font-family:var(--font-display);font-size:14px;">${escapeHtml(t('reviewFormTitle'))}</strong>
+              <span style="font-family:var(--font-mono);font-size:10px;color:var(--text-muted);">${escapeHtml(activeOrd.id)}</span>
+            </div>
+            <div class="star-picker">${starButtons}</div>
+            <textarea id="review-text-input" class="field-textarea" placeholder="${escapeHtml(t('reviewPlaceholder'))}"></textarea>
+            <div class="emoji-bar">${emojiChips}</div>
+            <div id="review-form-error" class="field-error"></div>
+            <button type="button" id="submit-review-btn" class="btn-primary">${escapeHtml(t('submitReviewBtn'))}</button>
+          </div>
+        `;
+      } else {
+        formSlot.innerHTML = `<div class="review-locked-box">${escapeHtml(t('reviewLocked'))}</div>`;
+      }
+
+      // Reviews list
+      const listEl = document.getElementById('reviews-list');
+      if (count === 0) {
+        listEl.innerHTML = `
+          <div class="empty-state">
+            <h3>${escapeHtml(t('noReviewsTitle'))}</h3>
+            <p>${escapeHtml(t('noReviewsDesc'))}</p>
+          </div>
+        `;
+        return;
+      }
+
+      listEl.innerHTML = state.reviews.map(function (rev) {
+        const isEditingReply = state.isAdmin && state.replyingReviewId === rev.id;
+        return `
+          <article class="review-card">
+            <div class="review-head">
+              <div>
+                <div class="review-author">${escapeHtml(rev.author)}</div>
+                <div class="review-meta">${escapeHtml(rev.itemTitle)} · ${escapeHtml(rev.createdAt)}</div>
+              </div>
+              ${starRowSvg(rev.rating)}
+            </div>
+            <div class="review-body">${escapeHtml(rev.text)}</div>
+            ${rev.adminReply ? `
+              <div class="admin-reply-box">
+                <div class="admin-reply-head">
+                  <span class="admin-name">${escapeHtml(CONFIG.ADMIN_DISPLAY_NAME)}</span>
+                  <span class="admin-tag">ADMIN</span>
+                  <span class="review-meta">${escapeHtml(rev.adminReplyAt || '')}</span>
+                </div>
+                <div class="admin-reply-text">${escapeHtml(rev.adminReply)}</div>
+              </div>
+            ` : ''}
+            ${state.isAdmin ? `
+              <div class="review-admin-actions">
+                <button type="button" class="mini-btn start-reply-btn" data-rid="${escapeHtml(rev.id)}">${escapeHtml(t('replyBtn'))}</button>
+                <button type="button" class="mini-btn delete-review-btn" data-rid="${escapeHtml(rev.id)}">${escapeHtml(t('deleteBtn'))}</button>
+              </div>
+            ` : ''}
+            ${isEditingReply ? `
+              <div class="inline-reply-editor">
+                <textarea id="reply-input-${escapeHtml(rev.id)}" class="field-textarea" style="min-height:64px;" placeholder="${escapeHtml(t('replyPlaceholder'))}">${escapeHtml(rev.adminReply || '')}</textarea>
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+                  <button type="button" class="btn-outline cancel-reply-btn">${escapeHtml(t('cancelBtn'))}</button>
+                  <button type="button" class="btn-primary save-reply-btn" data-rid="${escapeHtml(rev.id)}">${escapeHtml(t('sendReplyBtn'))}</button>
+                </div>
+              </div>
+            ` : ''}
           </article>
         `;
       }).join('');
@@ -2021,6 +2695,17 @@
         panel.classList.toggle('active', panel.id === 'view-' + tab);
       });
       window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function openAdminModal() {
+      document.getElementById('admin-login-error').classList.remove('show');
+      document.getElementById('admin-user-input').value = '';
+      document.getElementById('admin-pass-input').value = '';
+      document.getElementById('admin-modal').classList.add('open');
+    }
+
+    function closeAdminModal() {
+      document.getElementById('admin-modal').classList.remove('open');
     }
 
     function setStep(stepNum) {
@@ -2063,12 +2748,8 @@
       const userEl = document.getElementById('input-username');
       const idEl = document.getElementById('input-tgid');
       if (state.tgUser) {
-        if (state.tgUser.username && !userEl.value) {
-          userEl.value = '@' + state.tgUser.username;
-        }
-        if (state.tgUser.id && !idEl.value) {
-          idEl.value = String(state.tgUser.id);
-        }
+        if (state.tgUser.username && !userEl.value) userEl.value = '@' + state.tgUser.username;
+        if (state.tgUser.id && !idEl.value) idEl.value = String(state.tgUser.id);
       }
 
       document.getElementById('sel-title').textContent = getItemTitle(item);
@@ -2087,20 +2768,49 @@
     }
 
     function sendOrderToBot(order) {
-      const messageText = [
+      const caption = [
         'YANGI BUYURTMA ' + order.id,
-        '-----------------------',
-        'Til: ' + state.lang.toUpperCase(),
-        'Tur: ' + order.itemTitle + (order.itemBadge ? ' (' + order.itemBadge + ')' : ''),
+        '----------------------------',
+        'Paket: ' + order.itemTitle + (order.itemBadge ? ' (' + order.itemBadge + ')' : ''),
         'Summa: ' + formatSum(order.price),
         'Telefon: ' + order.phone,
-        'Username: ' + (order.username || 'N/A'),
-        'Telegram ID: ' + (order.telegramId || 'N/A'),
+        'Username: ' + (order.username || "Yo'q"),
+        'Telegram ID: ' + (order.telegramId || "Yo'q"),
         'Karta: ' + order.cardLabel,
-        'Chek fayli: ' + order.receiptName,
         'Vaqt: ' + order.createdAt
       ].join('\n');
 
+      // 1) Chek rasmi va buyurtmani to'g'ridan-to'g'ri ilovaning o'zidan Adminga yuborish
+      if (CONFIG.BOT_TOKEN && CONFIG.ADMIN_CHAT_ID && state.receiptFile) {
+        try {
+          const isImg = Boolean(state.receiptFile.type && state.receiptFile.type.startsWith('image/'));
+          const endpoint = isImg ? 'sendPhoto' : 'sendDocument';
+          const field = isImg ? 'photo' : 'document';
+          const fd = new FormData();
+          fd.append('chat_id', CONFIG.ADMIN_CHAT_ID);
+          fd.append(field, state.receiptFile, state.receiptFile.name);
+          fd.append('caption', caption);
+          const kb = {
+            inline_keyboard: [
+              [
+                { text: 'Tasdiqlash', callback_data: 'status:approved:' + order.id + ':' + (order.telegramId || '0') },
+                { text: 'Rad etish', callback_data: 'status:rejected:' + order.id + ':' + (order.telegramId || '0') }
+              ],
+              [
+                { text: 'Yakunlandi', callback_data: 'status:done:' + order.id + ':' + (order.telegramId || '0') }
+              ]
+            ]
+          };
+          fd.append('reply_markup', JSON.stringify(kb));
+          fetch('https://api.telegram.org/bot' + CONFIG.BOT_TOKEN + '/' + endpoint, {
+            method: 'POST',
+            body: fd
+          }).catch(function () {});
+          return;
+        } catch (e) {}
+      }
+
+      // 2) Zaxira: Telegram WebApp sendData (agar BOT_TOKEN bo'sh qolsa)
       try {
         const tg = window.Telegram && window.Telegram.WebApp;
         if (tg && typeof tg.sendData === 'function') {
@@ -2120,20 +2830,6 @@
           }));
         }
       } catch (e) {}
-
-      if (CONFIG.BOT_TOKEN && CONFIG.ADMIN_CHAT_ID) {
-        const url = 'https://api.telegram.org/bot' + CONFIG.BOT_TOKEN + '/sendMessage';
-        try {
-          fetch(url, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-              chat_id: CONFIG.ADMIN_CHAT_ID,
-              text: messageText
-            })
-          }).catch(function () {});
-        } catch (e) {}
-      }
     }
 
     function handleReceiptFile(file) {
@@ -2162,6 +2858,12 @@
       }
     }
 
+    function nowFormatted() {
+      const now = new Date();
+      const pad = function (n) { return String(n).padStart(2, '0'); };
+      return pad(now.getDate()) + '.' + pad(now.getMonth() + 1) + '.' + now.getFullYear() + ' ' + pad(now.getHours()) + ':' + pad(now.getMinutes());
+    }
+
     function handleSubmitOrder() {
       const errEl = document.getElementById('step3-error');
       if (!state.receiptFile) {
@@ -2175,9 +2877,6 @@
       if (username && !username.startsWith('@')) username = '@' + username;
       const tgId = document.getElementById('input-tgid').value.trim();
 
-      const now = new Date();
-      const pad = function (n) { return String(n).padStart(2, '0'); };
-      const timestamp = pad(now.getDate()) + '.' + pad(now.getMonth() + 1) + '.' + now.getFullYear() + ' ' + pad(now.getHours()) + ':' + pad(now.getMinutes());
       const orderId = '#ANM-' + Math.floor(1000 + Math.random() * 9000);
       const cardObj = CONFIG.CARDS[state.selectedCard];
 
@@ -2194,7 +2893,9 @@
         receiptName: state.receiptFile.name,
         receiptIsImage: Boolean(state.receiptFile.type && state.receiptFile.type.startsWith('image/')),
         receiptDataUrl: state.receiptDataUrl && state.receiptDataUrl.length < 350000 ? state.receiptDataUrl : '',
-        createdAt: timestamp
+        status: 'pending',
+        reviewed: false,
+        createdAt: nowFormatted()
       };
 
       state.orders.unshift(order);
@@ -2258,7 +2959,175 @@
         document.querySelectorAll('.card-box').forEach(function (c) {
           c.classList.toggle('selected', c === cardBox);
         });
+        return;
       }
+
+      // Admin status switcher on order cards
+      const statusBtn = e.target.closest('.set-status-btn');
+      if (statusBtn && state.isAdmin) {
+        const oid = statusBtn.dataset.oid;
+        const st = statusBtn.dataset.status;
+        const ord = state.orders.find(function (o) { return o.id === oid; });
+        if (ord) {
+          ord.status = st;
+          saveOrders();
+          renderOrders();
+          renderReviews();
+          showToast(t('toastStatusUpdated'));
+        }
+        return;
+      }
+
+      // Rate service button from completed order
+      const rateBtn = e.target.closest('.open-rate-btn');
+      if (rateBtn) {
+        state.reviewDraftOrderId = rateBtn.dataset.oid;
+        switchTab('reviews');
+        renderReviews();
+        return;
+      }
+
+      // 5-star picker
+      const starPick = e.target.closest('.star-pick-btn');
+      if (starPick) {
+        state.selectedRating = Number(starPick.dataset.star);
+        document.querySelectorAll('.star-pick-btn').forEach(function (b) {
+          const n = Number(b.dataset.star);
+          b.classList.toggle('active', n <= state.selectedRating);
+          const poly = b.querySelector('svg');
+          if (poly) poly.setAttribute('fill', n <= state.selectedRating ? '#ffffff' : 'none');
+        });
+        return;
+      }
+
+      // Emoji chip insertion into review textarea
+      const emojiBtn = e.target.closest('.emoji-chip');
+      if (emojiBtn) {
+        const ta = document.getElementById('review-text-input');
+        if (ta) {
+          ta.value = ta.value + emojiBtn.dataset.emoji;
+          ta.focus();
+        }
+        return;
+      }
+
+      // Submit review
+      if (e.target.id === 'submit-review-btn') {
+        const ta = document.getElementById('review-text-input');
+        const err = document.getElementById('review-form-error');
+        const body = ta ? ta.value.trim() : '';
+        if (state.selectedRating < 1 || state.selectedRating > 5) {
+          err.textContent = t('errReviewStar');
+          err.classList.add('show');
+          return;
+        }
+        if (!body) {
+          err.textContent = t('errReviewText');
+          err.classList.add('show');
+          return;
+        }
+        const ord = state.orders.find(function (o) { return o.id === state.reviewDraftOrderId; });
+        if (!ord || ord.status !== 'done' || ord.reviewed) return;
+
+        state.reviews.unshift({
+          id: 'REV-' + Date.now(),
+          orderId: ord.id,
+          itemTitle: ord.itemTitle,
+          author: ord.username || (state.tgUser && state.tgUser.first_name) || 'Mijoz',
+          rating: state.selectedRating,
+          text: body,
+          createdAt: nowFormatted(),
+          adminReply: '',
+          adminReplyAt: ''
+        });
+        ord.reviewed = true;
+        saveReviews();
+        saveOrders();
+        state.selectedRating = 5;
+        state.reviewDraftOrderId = '';
+        renderOrders();
+        renderReviews();
+        showToast(t('toastReviewSaved'));
+        return;
+      }
+
+      // Admin reply controls
+      const startReply = e.target.closest('.start-reply-btn');
+      if (startReply && state.isAdmin) {
+        state.replyingReviewId = startReply.dataset.rid;
+        renderReviews();
+        return;
+      }
+
+      if (e.target.closest('.cancel-reply-btn')) {
+        state.replyingReviewId = '';
+        renderReviews();
+        return;
+      }
+
+      const saveReply = e.target.closest('.save-reply-btn');
+      if (saveReply && state.isAdmin) {
+        const rid = saveReply.dataset.rid;
+        const inp = document.getElementById('reply-input-' + rid);
+        const rev = state.reviews.find(function (r) { return r.id === rid; });
+        if (rev && inp) {
+          rev.adminReply = inp.value.trim();
+          rev.adminReplyAt = rev.adminReply ? nowFormatted() : '';
+          saveReviews();
+          state.replyingReviewId = '';
+          renderReviews();
+          showToast(t('toastReplySaved'));
+        }
+        return;
+      }
+
+      const delRev = e.target.closest('.delete-review-btn');
+      if (delRev && state.isAdmin) {
+        const rid = delRev.dataset.rid;
+        state.reviews = state.reviews.filter(function (r) { return r.id !== rid; });
+        saveReviews();
+        renderReviews();
+        return;
+      }
+    });
+
+    // Admin login / logout bindings
+    document.getElementById('admin-login-trigger').addEventListener('click', function () {
+      if (state.isAdmin) {
+        switchTab('orders');
+      } else {
+        openAdminModal();
+      }
+    });
+    document.getElementById('close-admin-modal-btn').addEventListener('click', closeAdminModal);
+    document.getElementById('admin-modal').addEventListener('click', function (e) {
+      if (e.target.id === 'admin-modal') closeAdminModal();
+    });
+    document.getElementById('admin-submit-login-btn').addEventListener('click', function () {
+      const u = document.getElementById('admin-user-input').value.trim();
+      const p = document.getElementById('admin-pass-input').value;
+      const err = document.getElementById('admin-login-error');
+      if (u === CONFIG.ADMIN_LOGIN && p === CONFIG.ADMIN_PASS) {
+        state.isAdmin = true;
+        saveAdminSession(true);
+        closeAdminModal();
+        updateAdminUI();
+        renderOrders();
+        renderReviews();
+        showToast(t('adminLoggedIn'));
+      } else {
+        err.textContent = t('adminErr');
+        err.classList.add('show');
+      }
+    });
+    document.getElementById('admin-logout-btn').addEventListener('click', function () {
+      state.isAdmin = false;
+      state.replyingReviewId = '';
+      saveAdminSession(false);
+      updateAdminUI();
+      renderOrders();
+      renderReviews();
+      showToast(t('adminLoggedOut'));
     });
 
     document.getElementById('close-modal-btn').addEventListener('click', closeCheckout);
@@ -2284,9 +3153,7 @@
     document.getElementById('back-step2-btn').addEventListener('click', function () { setStep(2); });
 
     document.getElementById('input-receipt').addEventListener('change', function (e) {
-      if (e.target.files && e.target.files[0]) {
-        handleReceiptFile(e.target.files[0]);
-      }
+      if (e.target.files && e.target.files[0]) handleReceiptFile(e.target.files[0]);
     });
 
     document.getElementById('remove-receipt-btn').addEventListener('click', function () {
@@ -2304,7 +3171,9 @@
     });
 
     initTelegram();
+    syncStatusFromUrl();
     applyLanguage(state.lang);
+    switchTab(state.activeTab);
   </script>
 </body>
 </html>
