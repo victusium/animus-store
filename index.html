@@ -2470,21 +2470,24 @@
 
     const FAQ_DATA = {
       uz: [
-        { q: 'Akkauntga kirish talab qilinadimi?', a: "3x boosti bo'lmagan Premium tariflari akkauntingizga kirish orqali rasmiylashtiriladi. Hech qanday shaxsiy ma'lumotlaringizga teginilmaydi va tekshirilmaydi: 3 daqiqa ichida Premium xarid qilinadi va akkauntingizdan darhol chiqib ketiladi." },
+        { q: 'Akkauntga kirish talab qilinadimi?', a: "Oddiy tarifdagi Premiumlar akkauntingizga kirish orqali rasmiylashtiriladi. Hech qanday shaxsiy ma'lumotlaringizga teginilmaydi va tekshirilmaydi: 3 daqiqa ichida Premium xarid qilinadi va akkauntingizdan darhol chiqib ketiladi." },
+        { q: '3x boost va Oddiy tariflarning farqi nimada?', a: "Oddiy tarif akkauntingizga kirish orqali rasmiylashtiriladi. 3x boost tarifi esa akkauntga kirmasdan sovg'a sifatida yuboriladi va kanal yoki guruhingiz uchun 3 ta boost beriladi." },
         { q: 'Starslar akkauntga kirib olinadimi?', a: "Yo'q, Starslar akkauntga kirmasdan, to'g'ridan-to'g'ri sovg'a sifatida yuboriladi." },
         { q: 'Botdan buyurtma berish ishonchlimi?', a: "Ha. Botda berilgan har bir buyurtma saqlanib qoladi va Admin online bo'lgach siz bilan bog'lanadi." },
         { q: "Agar muammo yuzaga kelsa, to'lov summasi qaytariladimi?", a: "Ha. To'lov cheki tekshirilgach, Admin to'lov summasini siz yuborgan karta raqamingizga qaytarib beradi." },
         { q: 'Adminlar soni nechta?', a: 'Yagona admin: Asror Kholbekov.' }
       ],
       ru: [
-        { q: 'Требуется ли вход в аккаунт?', a: 'Тарифы Premium без 3x boost оформляются через вход в аккаунт. Никакие ваши личные данные не затрагиваются и не проверяются: в течение 3 минут подписка покупается, и мы сразу выходим из аккаунта.' },
+        { q: 'Требуется ли вход в аккаунт?', a: 'Подписки Premium по обычному тарифу оформляются через вход в аккаунт. Никакие ваши личные данные не затрагиваются и не проверяются: в течение 3 минут Premium оформляется, и мы сразу выходим из аккаунта.' },
+        { q: 'В чём разница между тарифами 3x boost и Обычный?', a: 'Обычный тариф оформляется через вход в аккаунт. Тариф 3x boost отправляется в виде подарка без входа в аккаунт и даёт 3 буста для вашего канала или группы.' },
         { q: 'Нужно ли заходить в аккаунт для покупки Stars?', a: 'Нет, Stars отправляются напрямую в виде подарка без входа в аккаунт.' },
         { q: 'Надёжно ли заказывать через бота?', a: 'Да. Каждый заказ сохраняется в боте, и как только Админ выйдет в онлайн, он свяжется с вами.' },
         { q: 'Если возникнет проблема, вернут ли оплату?', a: 'Да. После проверки чека Админ вернёт сумму на карту, с которой был выполнен платёж.' },
         { q: 'Сколько здесь админов?', a: 'Единственный админ: Asror Kholbekov.' }
       ],
       en: [
-        { q: 'Is account login required?', a: 'Standard Premium plans without 3x boost are purchased by signing into your account. None of your personal data is touched or viewed: Premium is purchased within 3 minutes and we log out immediately.' },
+        { q: 'Is account login required?', a: 'Standard Premium plans are activated by signing into your account. None of your personal data is accessed or checked: Premium is purchased within 3 minutes and we log out immediately.' },
+        { q: 'What is the difference between 3x boost and Standard plans?', a: 'The Standard plan is activated by logging into your account. The 3x boost plan is sent directly as a gift without logging in and provides 3 boosts for your channel or group.' },
         { q: 'Do you need to log into my account for Stars?', a: 'No, Stars are sent directly as a gift without logging into your account.' },
         { q: 'Is ordering through the bot reliable?', a: 'Yes. Every order is saved in the bot, and the Admin will contact you as soon as they are online.' },
         { q: 'If an issue occurs, will my payment be refunded?', a: 'Yes. After verifying the receipt, the Admin refunds the payment to the card you used.' },
@@ -2497,7 +2500,14 @@
       if (!el) return;
       const heading = state.lang === 'ru' ? 'Частые вопросы' : (state.lang === 'en' ? 'FAQ' : "Ko'p beriladigan savollar");
       const items = FAQ_DATA[state.lang] || FAQ_DATA.uz;
-      el.innerHTML = `<div class="faq-heading">${escapeHtml(heading)}</div>` + items.map(function (it, idx) {
+      const noteText = state.lang === 'ru'
+        ? 'Примечание: при оформлении заказа укажите номер телефона, на который зарегистрирован нужный аккаунт Telegram.'
+        : (state.lang === 'en'
+          ? 'Note: when placing an order, please enter the phone number registered to the Telegram account you are purchasing for.'
+          : "Eslatma: buyurtma berayotganda qaysi Telegram akkauntingizga xarid qilmoqchi bo'lsangiz, o'sha akkaunt ro'yxatdan o'tgan telefon raqamini kiriting.");
+      el.innerHTML = `<div class="faq-heading">${escapeHtml(heading)}</div>` +
+        `<div class="faq-item" style="padding:11px 14px; font-size:12px; line-height:1.5; color:#d4d4d4; border-color:#3a3a3a; background:#0d0d0d; margin-bottom:10px;">${escapeHtml(noteText)}</div>` +
+        items.map(function (it, idx) {
         return `
           <div class="faq-item" data-fidx="${idx}">
             <button type="button" class="faq-q">
@@ -2931,10 +2941,17 @@
             <button type="button" class="mini-btn set-status-btn ${ord.status === 'rejected' ? 'active' : ''}" data-oid="${escapeHtml(ord.id)}" data-status="rejected">${escapeHtml(t('statusRejected'))}</button>
             ${(function () {
               const cleanU = String(ord.username || '').replace(/^@/, '').trim();
-              const cleanId = String(ord.telegramId || '').trim();
-              const href = cleanU ? ('https://t.me/' + encodeURIComponent(cleanU)) : (cleanId ? ('tg://user?id=' + encodeURIComponent(cleanId)) : '');
+              const cleanId = String(ord.telegramId || '').replace(/\D/g, '').trim();
+              const cleanPhone = String(ord.phone || '').replace(/\D/g, '').trim();
               const lbl = state.lang === 'ru' ? 'Написать' : (state.lang === 'en' ? 'Message' : 'Yozish');
-              return href ? `<a class="mini-btn" href="${href}" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">${lbl}</a>` : '';
+              let out = '';
+              if (cleanU || cleanId) {
+                out += `<button type="button" class="mini-btn contact-buyer-btn" data-username="${escapeHtml(cleanU)}" data-tgid="${escapeHtml(cleanId)}" data-phone="${escapeHtml(cleanPhone)}">${lbl}</button>`;
+              }
+              if (!cleanU && cleanPhone.length >= 9) {
+                out += `<a class="mini-btn" href="https://t.me/+${encodeURIComponent(cleanPhone)}" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">Tel</a>`;
+              }
+              return out;
             })()}
             <button type="button" class="mini-btn delete-order-btn" data-oid="${escapeHtml(ord.id)}">${escapeHtml(t('deleteBtn'))}</button>
           </div>
@@ -3358,6 +3375,36 @@
       }
 
       // Admin status switcher on order cards
+      const contactBtn = e.target.closest('.contact-buyer-btn');
+      if (contactBtn && state.isAdmin) {
+        const u = contactBtn.dataset.username || '';
+        const tid = contactBtn.dataset.tgid || '';
+        const ph = contactBtn.dataset.phone || '';
+        const tg = window.Telegram && window.Telegram.WebApp;
+        if (u) {
+          const url = 'https://t.me/' + encodeURIComponent(u);
+          if (tg && typeof tg.openTelegramLink === 'function') tg.openTelegramLink(url);
+          else window.open(url, '_blank', 'noopener');
+        } else if (tid) {
+          const tgLink = 'tg://user?id=' + encodeURIComponent(tid);
+          try {
+            if (tg && typeof tg.openLink === 'function') tg.openLink(tgLink);
+            else window.location.href = tgLink;
+          } catch (err) {
+            if (ph && ph.length >= 9) {
+              const pUrl = 'https://t.me/+' + encodeURIComponent(ph);
+              if (tg && typeof tg.openTelegramLink === 'function') tg.openTelegramLink(pUrl);
+              else window.open(pUrl, '_blank', 'noopener');
+            }
+          }
+        } else if (ph && ph.length >= 9) {
+          const pUrl = 'https://t.me/+' + encodeURIComponent(ph);
+          if (tg && typeof tg.openTelegramLink === 'function') tg.openTelegramLink(pUrl);
+          else window.open(pUrl, '_blank', 'noopener');
+        }
+        return;
+      }
+
       const statusBtn = e.target.closest('.set-status-btn');
       if (statusBtn && state.isAdmin) {
         const oid = statusBtn.dataset.oid;
