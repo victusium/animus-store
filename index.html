@@ -2548,6 +2548,17 @@
       } catch (e) {}
     }
 
+    function fbDeleteOrderStatus(orderId) {
+      if (!db || !orderId) return;
+      if (auth && !auth.currentUser) return;
+      try {
+        const key = String(orderId).replace(/^#/, '');
+        db.collection('order_statuses').doc(key).delete().catch(function () {
+          showToast('Ruxsat yo\'q: Admin sifatida kiring.');
+        });
+      } catch (e) {}
+    }
+
     function initTelegram() {
       try {
         const tg = window.Telegram && window.Telegram.WebApp;
@@ -2666,10 +2677,11 @@
         const showRate = ord.status === 'done' && !ord.reviewed;
         const showRated = ord.status === 'done' && ord.reviewed;
         const adminControls = state.isAdmin ? `
-          <div class="admin-status-row">
+          <div class="admin-status-row" style="flex-wrap:wrap;">
             <button type="button" class="mini-btn set-status-btn ${ord.status === 'pending' ? 'active' : ''}" data-oid="${escapeHtml(ord.id)}" data-status="pending">${escapeHtml(t('statusPending'))}</button>
             <button type="button" class="mini-btn set-status-btn ${ord.status === 'done' ? 'active' : ''}" data-oid="${escapeHtml(ord.id)}" data-status="done">${escapeHtml(t('statusDone'))}</button>
             <button type="button" class="mini-btn set-status-btn ${ord.status === 'rejected' ? 'active' : ''}" data-oid="${escapeHtml(ord.id)}" data-status="rejected">${escapeHtml(t('statusRejected'))}</button>
+            <button type="button" class="mini-btn delete-order-btn" data-oid="${escapeHtml(ord.id)}">${escapeHtml(t('deleteBtn'))}</button>
           </div>
         ` : '';
 
@@ -3174,6 +3186,17 @@
           renderReviews();
           showToast(t('toastReplySaved'));
         }
+        return;
+      }
+
+      const delOrd = e.target.closest('.delete-order-btn');
+      if (delOrd && state.isAdmin) {
+        const oid = delOrd.dataset.oid;
+        state.orders = state.orders.filter(function (o) { return o.id !== oid; });
+        saveOrders();
+        fbDeleteOrderStatus(oid);
+        renderOrders();
+        renderReviews();
         return;
       }
 
