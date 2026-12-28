@@ -1599,15 +1599,6 @@
       </div>
       <div id="premium-list" class="plan-list"></div>
       <div id="faq-container" class="faq-block"></div>
-
-      <div class="info-strip">
-        <svg viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2">
-          <circle cx="12" cy="12" r="10" />
-          <line x1="12" y1="16" x2="12" y2="12" />
-          <line x1="12" y1="8" x2="12.01" y2="8" />
-        </svg>
-        <p id="premium-info-text">Har bir buyurtma to'g'ridan-to'g'ri Adminga yuboriladi. Chek tekshirilgach, Premium akkauntingizga olib beriladi.</p>
-      </div>
     </section>
 
     <!-- STARS VIEW -->
@@ -2420,7 +2411,6 @@
       document.getElementById('stars-count-label').textContent = t('starsCount');
       document.getElementById('filter-all').textContent = t('filterAll');
       document.getElementById('filter-standard').textContent = t('filterStandard');
-      document.getElementById('premium-info-text').textContent = t('premiumInfo');
       document.getElementById('stars-info-text').textContent = t('starsInfo');
       document.getElementById('orders-heading').textContent = t('ordersHeading');
       document.getElementById('reviews-heading').textContent = t('reviewsHeading');
@@ -2480,22 +2470,25 @@
 
     const FAQ_DATA = {
       uz: [
-        { q: 'Akkaunt paroli kerakmi?', a: "Yo'q. Faqat @username kerak bo'ladi, parol yoki SMS kod hech qachon so'ralmaydi." },
-        { q: 'Premium yoki Stars qancha vaqtda tushadi?', a: "Chek tasdiqlangach odatda 5–15 daqiqa ichida akkauntingizga olib beriladi." },
-        { q: 'Chekni qayerga yuborish kerak?', a: "Buyurtmani yuborganingizdan so'ng to'lov cheki rasmini yoki PDF faylini bot chatiga tashlaysiz." },
-        { q: 'Admin offline bo\'lsa buyurtma yo\'qoladimi?', a: "Yo'q. Har bir buyurtma avtomatik bazaga saqlanadi va admin kirishi bilan ko'rib chiqiladi." }
+        { q: 'Akkauntga kirish talab qilinadimi?', a: "3x boosti bo'lmagan Premium tariflari akkauntingizga kirish orqali rasmiylashtiriladi. Hech qanday shaxsiy ma'lumotlaringizga teginilmaydi va tekshirilmaydi: 3 daqiqa ichida Premium xarid qilinadi va akkauntingizdan darhol chiqib ketiladi." },
+        { q: 'Starslar akkauntga kirib olinadimi?', a: "Yo'q, Starslar akkauntga kirmasdan, to'g'ridan-to'g'ri sovg'a sifatida yuboriladi." },
+        { q: 'Botdan buyurtma berish ishonchlimi?', a: "Ha. Botda berilgan har bir buyurtma saqlanib qoladi va Admin online bo'lgach siz bilan bog'lanadi." },
+        { q: "Agar muammo yuzaga kelsa, to'lov summasi qaytariladimi?", a: "Ha. To'lov cheki tekshirilgach, Admin to'lov summasini siz yuborgan karta raqamingizga qaytarib beradi." },
+        { q: 'Adminlar soni nechta?', a: 'Yagona admin: Asror Kholbekov.' }
       ],
       ru: [
-        { q: 'Нужен ли пароль от аккаунта?', a: 'Нет. Нужен только @username — пароль или SMS-код никогда не запрашиваются.' },
-        { q: 'Как быстро приходит Premium или Stars?', a: 'Обычно в течение 5–15 минут после проверки чека.' },
-        { q: 'Куда отправить чек оплаты?', a: 'После отправки заказа отправьте скриншот или PDF-файл чека прямо в чат бота.' },
-        { q: 'Пропадёт ли заказ, если админ оффлайн?', a: 'Нет. Все заказы автоматически сохраняются в базе и обрабатываются при входе админа.' }
+        { q: 'Требуется ли вход в аккаунт?', a: 'Тарифы Premium без 3x boost оформляются через вход в аккаунт. Никакие ваши личные данные не затрагиваются и не проверяются: в течение 3 минут подписка покупается, и мы сразу выходим из аккаунта.' },
+        { q: 'Нужно ли заходить в аккаунт для покупки Stars?', a: 'Нет, Stars отправляются напрямую в виде подарка без входа в аккаунт.' },
+        { q: 'Надёжно ли заказывать через бота?', a: 'Да. Каждый заказ сохраняется в боте, и как только Админ выйдет в онлайн, он свяжется с вами.' },
+        { q: 'Если возникнет проблема, вернут ли оплату?', a: 'Да. После проверки чека Админ вернёт сумму на карту, с которой был выполнен платёж.' },
+        { q: 'Сколько здесь админов?', a: 'Единственный админ: Asror Kholbekov.' }
       ],
       en: [
-        { q: 'Do you need my account password?', a: 'No. Only your @username is required — passwords or SMS codes are never requested.' },
-        { q: 'How fast are Premium or Stars delivered?', a: 'Usually within 5–15 minutes after your payment receipt is verified.' },
-        { q: 'Where should I send the receipt?', a: 'After submitting your order, drop the receipt screenshot or PDF into the bot chat.' },
-        { q: 'Is my order lost if the admin is offline?', a: 'No. Every order is automatically saved in the database and reviewed once the admin is online.' }
+        { q: 'Is account login required?', a: 'Standard Premium plans without 3x boost are purchased by signing into your account. None of your personal data is touched or viewed: Premium is purchased within 3 minutes and we log out immediately.' },
+        { q: 'Do you need to log into my account for Stars?', a: 'No, Stars are sent directly as a gift without logging into your account.' },
+        { q: 'Is ordering through the bot reliable?', a: 'Yes. Every order is saved in the bot, and the Admin will contact you as soon as they are online.' },
+        { q: 'If an issue occurs, will my payment be refunded?', a: 'Yes. After verifying the receipt, the Admin refunds the payment to the card you used.' },
+        { q: 'How many admins are there?', a: 'Only one admin: Asror Kholbekov.' }
       ]
     };
 
