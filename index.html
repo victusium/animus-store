@@ -1443,12 +1443,6 @@
           <button type="button" class="lang-btn" data-lang="ru">RU</button>
           <button type="button" class="lang-btn" data-lang="en">EN</button>
         </div>
-        <button type="button" id="admin-login-trigger" class="admin-icon-btn" title="Admin login" aria-label="Admin login">
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <rect x="4" y="11" width="16" height="10" />
-            <path d="M8 11V7a4 4 0 0 1 8 0v4" />
-          </svg>
-        </button>
         <a class="admin-pill" href="https://t.me/Animus52Hz" target="_blank" rel="noopener noreferrer">
           <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <path d="M22 2L11 13" />
@@ -1743,43 +1737,10 @@
       </div>
     </div>
   </div>
-
-  <!-- ADMIN LOGIN MODAL -->
-  <div id="admin-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="admin-modal-title">
-    <div class="modal-sheet">
-      <div class="modal-header">
-        <span id="admin-modal-title" class="modal-title">Admin kirish</span>
-        <button type="button" id="close-admin-modal-btn" class="icon-close" aria-label="Yopish">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-            <line x1="18" y1="6" x2="6" y2="18" />
-            <line x1="6" y1="6" x2="18" y2="18" />
-          </svg>
-        </button>
-      </div>
-      <div class="field-group">
-        <label id="admin-user-label" class="field-label" for="admin-user-input">Login</label>
-        <input id="admin-user-input" class="field-input" type="text" autocomplete="username" />
-      </div>
-      <div class="field-group">
-        <label id="admin-pass-label" class="field-label" for="admin-pass-input">Parol</label>
-        <input id="admin-pass-input" class="field-input" type="password" autocomplete="current-password" />
-      </div>
-      <div id="admin-login-error" class="field-error"></div>
-      <button type="button" id="admin-submit-login-btn" class="btn-primary" style="margin-top:8px;">Kirish</button>
-    </div>
-  </div>
-
   <script>
     const CONFIG = {
       ADMIN_USERNAME: '@Animus52Hz',
       ADMIN_DISPLAY_NAME: 'Asror Kholbekov',
-      // ADMIN LOGIN SOZLAMALARI (xohlagancha o'zgartirishingiz mumkin):
-      ADMIN_LOGIN: 'asror',
-      ADMIN_PASS: 'animus2026',
-      // Agar Telegram ID ingizni kiritsangiz, botga kirganingizda avtomatik login oynasini taklif qiladi:
-      ADMIN_TG_ID: '',
-      ADMIN_CHAT_ID: '',
-      BOT_TOKEN: '',
       CARDS: {
         uzcard: { label: 'Uzcard', number: '5614688706403747', formatted: '5614 6887 0640 3747' },
         humo: { label: 'Humo', number: '9860120163237163', formatted: '9860 1201 6323 7163' }
@@ -2226,6 +2187,19 @@
           }
           showToast(t('toastStatusUpdated'));
         }
+        // /admin buyrug'i orqali ochilganda Telegram ID ni tekshirib admin rejimini yoqish
+        if (params.get('admin') === '1') {
+          const expectedUid = params.get('uid');
+          const tgUid = state.tgUser && state.tgUser.id ? String(state.tgUser.id) : '';
+          if (expectedUid && tgUid && tgUid === expectedUid) {
+            state.isAdmin = true;
+            saveAdminSession(true);
+            showToast(t('adminLoggedIn'));
+          } else {
+            state.isAdmin = false;
+            saveAdminSession(false);
+          }
+        }
       } catch (e) {}
     }
 
@@ -2321,7 +2295,6 @@
 
     function updateAdminUI() {
       document.getElementById('admin-banner').classList.toggle('show', state.isAdmin);
-      document.getElementById('admin-login-trigger').classList.toggle('logged-in', state.isAdmin);
     }
 
     function applyLanguage(lang) {
@@ -2348,10 +2321,6 @@
       document.getElementById('stars-info-text').textContent = t('starsInfo');
       document.getElementById('orders-heading').textContent = t('ordersHeading');
       document.getElementById('reviews-heading').textContent = t('reviewsHeading');
-      document.getElementById('admin-modal-title').textContent = t('adminTitle');
-      document.getElementById('admin-user-label').textContent = t('adminUserLabel');
-      document.getElementById('admin-pass-label').textContent = t('adminPassLabel');
-      document.getElementById('admin-submit-login-btn').textContent = t('adminLoginBtn');
       document.getElementById('admin-logout-btn').textContent = t('adminLogoutBtn');
 
       document.getElementById('step-label-1').textContent = t('step1');
@@ -2408,9 +2377,6 @@
         if (typeof tg.setBackgroundColor === 'function') tg.setBackgroundColor('#000000');
         if (tg.initDataUnsafe && tg.initDataUnsafe.user) {
           state.tgUser = tg.initDataUnsafe.user;
-          if (CONFIG.ADMIN_TG_ID && String(state.tgUser.id) === String(CONFIG.ADMIN_TG_ID) && !state.isAdmin) {
-            openAdminModal();
-          }
         }
       } catch (e) {}
     }
@@ -2697,17 +2663,6 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    function openAdminModal() {
-      document.getElementById('admin-login-error').classList.remove('show');
-      document.getElementById('admin-user-input').value = '';
-      document.getElementById('admin-pass-input').value = '';
-      document.getElementById('admin-modal').classList.add('open');
-    }
-
-    function closeAdminModal() {
-      document.getElementById('admin-modal').classList.remove('open');
-    }
-
     function setStep(stepNum) {
       state.currentStep = stepNum;
       document.querySelectorAll('.step-content').forEach(function (el) {
@@ -2768,49 +2723,6 @@
     }
 
     function sendOrderToBot(order) {
-      const caption = [
-        'YANGI BUYURTMA ' + order.id,
-        '----------------------------',
-        'Paket: ' + order.itemTitle + (order.itemBadge ? ' (' + order.itemBadge + ')' : ''),
-        'Summa: ' + formatSum(order.price),
-        'Telefon: ' + order.phone,
-        'Username: ' + (order.username || "Yo'q"),
-        'Telegram ID: ' + (order.telegramId || "Yo'q"),
-        'Karta: ' + order.cardLabel,
-        'Vaqt: ' + order.createdAt
-      ].join('\n');
-
-      // 1) Chek rasmi va buyurtmani to'g'ridan-to'g'ri ilovaning o'zidan Adminga yuborish
-      if (CONFIG.BOT_TOKEN && CONFIG.ADMIN_CHAT_ID && state.receiptFile) {
-        try {
-          const isImg = Boolean(state.receiptFile.type && state.receiptFile.type.startsWith('image/'));
-          const endpoint = isImg ? 'sendPhoto' : 'sendDocument';
-          const field = isImg ? 'photo' : 'document';
-          const fd = new FormData();
-          fd.append('chat_id', CONFIG.ADMIN_CHAT_ID);
-          fd.append(field, state.receiptFile, state.receiptFile.name);
-          fd.append('caption', caption);
-          const kb = {
-            inline_keyboard: [
-              [
-                { text: 'Tasdiqlash', callback_data: 'status:approved:' + order.id + ':' + (order.telegramId || '0') },
-                { text: 'Rad etish', callback_data: 'status:rejected:' + order.id + ':' + (order.telegramId || '0') }
-              ],
-              [
-                { text: 'Yakunlandi', callback_data: 'status:done:' + order.id + ':' + (order.telegramId || '0') }
-              ]
-            ]
-          };
-          fd.append('reply_markup', JSON.stringify(kb));
-          fetch('https://api.telegram.org/bot' + CONFIG.BOT_TOKEN + '/' + endpoint, {
-            method: 'POST',
-            body: fd
-          }).catch(function () {});
-          return;
-        } catch (e) {}
-      }
-
-      // 2) Zaxira: Telegram WebApp sendData (agar BOT_TOKEN bo'sh qolsa)
       try {
         const tg = window.Telegram && window.Telegram.WebApp;
         if (tg && typeof tg.sendData === 'function') {
@@ -3091,35 +3003,7 @@
       }
     });
 
-    // Admin login / logout bindings
-    document.getElementById('admin-login-trigger').addEventListener('click', function () {
-      if (state.isAdmin) {
-        switchTab('orders');
-      } else {
-        openAdminModal();
-      }
-    });
-    document.getElementById('close-admin-modal-btn').addEventListener('click', closeAdminModal);
-    document.getElementById('admin-modal').addEventListener('click', function (e) {
-      if (e.target.id === 'admin-modal') closeAdminModal();
-    });
-    document.getElementById('admin-submit-login-btn').addEventListener('click', function () {
-      const u = document.getElementById('admin-user-input').value.trim();
-      const p = document.getElementById('admin-pass-input').value;
-      const err = document.getElementById('admin-login-error');
-      if (u === CONFIG.ADMIN_LOGIN && p === CONFIG.ADMIN_PASS) {
-        state.isAdmin = true;
-        saveAdminSession(true);
-        closeAdminModal();
-        updateAdminUI();
-        renderOrders();
-        renderReviews();
-        showToast(t('adminLoggedIn'));
-      } else {
-        err.textContent = t('adminErr');
-        err.classList.add('show');
-      }
-    });
+    // Admin logout
     document.getElementById('admin-logout-btn').addEventListener('click', function () {
       state.isAdmin = false;
       state.replyingReviewId = '';
