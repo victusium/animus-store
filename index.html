@@ -1640,7 +1640,7 @@
       <div id="checkout-stepper" class="stepper">
         <div class="step-item active" data-step="1" id="step-label-1">1. Akkaunt</div>
         <div class="step-item" data-step="2" id="step-label-2">2. To'lov</div>
-        <div class="step-item" data-step="3" id="step-label-3">3. Chek</div>
+        <div class="step-item" data-step="3" id="step-label-3">3. Eslatma</div>
       </div>
 
       <div id="selected-banner" class="selected-banner">
@@ -1717,29 +1717,20 @@
 
         <div class="btn-row">
           <button type="button" id="back-step1-btn" class="btn-outline">Orqaga</button>
-          <button type="button" id="to-step3-btn" class="btn-primary">Chekni yuklash</button>
+          <button type="button" id="to-step3-btn" class="btn-primary">Davom etish</button>
         </div>
       </div>
 
-      <!-- STEP 3: Receipt Upload -->
+      <!-- STEP 3: Receipt Reminder (sent directly in bot chat) -->
       <div id="step-3" class="step-content" style="display:none;">
-        <div id="dropzone" class="dropzone">
-          <input id="input-receipt" type="file" accept="image/*,.pdf" />
-          <svg viewBox="0 0 40 40" fill="none">
-            <rect x="4" y="4" width="32" height="32" stroke="#ffffff" stroke-width="2" />
-            <path d="M20 26V13" stroke="#ffffff" stroke-width="2" />
-            <polyline points="14 19 20 13 26 19" stroke="#ffffff" stroke-width="2" />
+        <div id="dropzone" class="dropzone" style="cursor:default; padding:26px 18px; border-style:solid; border-color:#404040; background:#0d0d0d;">
+          <svg viewBox="0 0 40 40" fill="none" style="width:38px; height:38px; margin:0 auto 12px; display:block;">
+            <polygon points="20 5 36 33 4 33" stroke="#ffffff" stroke-width="2" fill="none" />
+            <line x1="20" y1="15" x2="20" y2="24" stroke="#ffffff" stroke-width="2" />
+            <circle cx="20" cy="28.5" r="1.4" fill="#ffffff" />
           </svg>
-          <div id="dropzone-title" class="dropzone-title">To'lov chekini yuklang</div>
-          <div id="dropzone-sub" class="dropzone-sub">Skreenshot (PNG, JPG) yoki PDF fayl</div>
-        </div>
-
-        <div id="receipt-preview-box" class="receipt-preview-box">
-          <img id="receipt-preview-img" alt="Yuklangan chek" />
-          <div class="receipt-file-meta">
-            <span id="receipt-file-name"></span>
-            <button type="button" id="remove-receipt-btn" style="background:none;border:none;color:#fff;font-family:var(--font-mono);font-size:10px;text-transform:uppercase;cursor:pointer;text-decoration:underline;">O'chirish</button>
-          </div>
+          <div id="dropzone-title" class="dropzone-title" style="font-size:15px; margin-bottom:8px;">Chekni botga tashlab qo'yishni unutmang</div>
+          <div id="dropzone-sub" class="dropzone-sub" style="line-height:1.5; max-width:300px; margin:0 auto;">Buyurtmani yuborganingizdan so'ng to'lov chekining rasmini (skrinshot) yoki PDF faylini bot chatiga yuboring.</div>
         </div>
 
         <div id="step3-error" class="field-error"></div>
@@ -1859,25 +1850,25 @@
         modalDone: 'Tasdiqlandi',
         step1: '1. Akkaunt',
         step2: "2. To'lov",
-        step3: '3. Chek',
+        step3: '3. Eslatma',
         labelPhone: 'Akkaunt telefon raqami *',
         hintPhone: 'Premium yoki Stars qabul qiladigan akkaunt raqami.',
         tgIdPlaceholder: 'Telegram orqali avtomatik olinadi',
         hintTgId: "Bot ichidan ochilganda ID va username avtomatik to'ldiriladi.",
         continueBtn: 'Davom etish',
         backBtn: 'Orqaga',
-        toStep3Btn: 'Chekni yuklash',
+        toStep3Btn: 'Davom etish',
         payIntro: 'Quyidagi kartalardan biriga aniq ',
         payOutro: " o'tkazing va chekni saqlang:",
         copyBtn: 'Nusxalash',
-        dropTitle: "To'lov chekini yuklang",
-        dropSub: 'Skreenshot (PNG, JPG) yoki PDF fayl',
+        dropTitle: "Chekni botga tashlab qo'yishni unutmang",
+        dropSub: "Buyurtmani yuborganingizdan so'ng to'lov chekining rasmini (skrinshot) yoki PDF faylini bot chatiga yuboring.",
         removeBtn: "O'chirish",
         submitBtn: 'Buyurtmani yuborish',
         errPhone: "Iltimos, to'g'ri telefon raqamini kiriting (kamida 9 ta raqam).",
         errReceipt: "Davom etish uchun to'lov chekini yuklang.",
         successTitle: 'Buyurtmangiz qabul qilindi, javobni kuting.',
-        successDesc: "Buyurtma ma'lumotlari Adminga yuborish uchun saqlandi. Tekshiruvdan so'ng tez orada bog'lanamiz.",
+        successDesc: "Chekni botga tashlab qo'yishni unutmang. Bot chatiga chek rasmini yoki PDF faylini yuboring — tekshiruvdan so'ng tasdiqlanadi.",
         viewOrdersBtn: "Buyurtmamga o'tish",
         contactAdmin: '@Animus52Hz ga yozish',
         toastCopied: 'Karta raqami nusxalandi',
@@ -1959,25 +1950,25 @@
         modalDone: 'Принято',
         step1: '1. Аккаунт',
         step2: '2. Оплата',
-        step3: '3. Чек',
+        step3: '3. Напоминание',
         labelPhone: 'Номер телефона аккаунта *',
         hintPhone: 'Номер аккаунта, на который придет Premium или Stars.',
         tgIdPlaceholder: 'Заполняется автоматически из Telegram',
         hintTgId: 'При открытии внутри бота ID и username подставляются автоматически.',
         continueBtn: 'Продолжить',
         backBtn: 'Назад',
-        toStep3Btn: 'Загрузить чек',
+        toStep3Btn: 'Продолжить',
         payIntro: 'Переведите ровно ',
         payOutro: ' на одну из карт ниже и сохраните чек:',
         copyBtn: 'Копировать',
-        dropTitle: 'Загрузите чек оплаты',
-        dropSub: 'Скриншот (PNG, JPG) или PDF файл',
+        dropTitle: 'Не забудьте отправить чек в бот',
+        dropSub: 'После отправки заказа отправьте фото (скриншот) или PDF-файл чека в чат бота.',
         removeBtn: 'Удалить',
         submitBtn: 'Отправить заказ',
         errPhone: 'Введите корректный номер телефона (минимум 9 цифр).',
         errReceipt: 'Чтобы продолжить, загрузите чек оплаты.',
         successTitle: 'Ваш заказ принят, ожидайте ответа.',
-        successDesc: 'Данные заказа сохранены для отправки Админу. Мы свяжемся с вами сразу после проверки.',
+        successDesc: 'Не забудьте отправить чек в бот. Отправьте фото или PDF-файл чека в чат бота — после проверки заказ будет подтверждён.',
         viewOrdersBtn: 'Перейти к заказам',
         contactAdmin: 'Написать @Animus52Hz',
         toastCopied: 'Номер карты скопирован',
@@ -2059,25 +2050,25 @@
         modalDone: 'Confirmed',
         step1: '1. Account',
         step2: '2. Payment',
-        step3: '3. Receipt',
+        step3: '3. Reminder',
         labelPhone: 'Account phone number *',
         hintPhone: 'Phone number of the account receiving Premium or Stars.',
         tgIdPlaceholder: 'Auto-filled inside Telegram',
         hintTgId: 'ID and username fill automatically when opened inside the bot.',
         continueBtn: 'Continue',
         backBtn: 'Back',
-        toStep3Btn: 'Upload Receipt',
+        toStep3Btn: 'Continue',
         payIntro: 'Transfer exactly ',
         payOutro: ' to one of the cards below and save your receipt:',
         copyBtn: 'Copy',
-        dropTitle: 'Upload payment receipt',
-        dropSub: 'Screenshot (PNG, JPG) or PDF file',
+        dropTitle: 'Do not forget to send the receipt to the bot',
+        dropSub: 'After submitting your order, send the receipt screenshot or PDF file directly to the bot chat.',
         removeBtn: 'Remove',
         submitBtn: 'Submit Order',
         errPhone: 'Please enter a valid phone number (at least 9 digits).',
         errReceipt: 'Please upload your payment receipt to continue.',
         successTitle: 'Your order has been received, please wait for a response.',
-        successDesc: 'Your order details have been saved for the Admin. We will reach out shortly after verification.',
+        successDesc: 'Do not forget to send the receipt to the bot. Send the receipt image or PDF in the bot chat for verification.',
         viewOrdersBtn: 'Go to My Orders',
         contactAdmin: 'Message @Animus52Hz',
         toastCopied: 'Card number copied',
@@ -2207,6 +2198,19 @@
     function syncStatusFromUrl() {
       try {
         const params = new URLSearchParams(window.location.search);
+
+        // /admin buyrug'i orqali ochilganda Telegram ID va Firebase Auth ni tekshirish
+        if (params.get('admin') === '1') {
+          const expectedUid = params.get('uid');
+          const tgUid = state.tgUser && state.tgUser.id ? String(state.tgUser.id) : '';
+          if (expectedUid && tgUid && tgUid === expectedUid) {
+            pendingAdminPrompt = true;
+          } else {
+            state.isAdmin = false;
+            saveAdminSession(false);
+          }
+        }
+
         const oid = params.get('order_id');
         const st = params.get('status');
         if (!oid || !st) return;
@@ -2229,17 +2233,6 @@
             state.reviewDraftOrderId = normalizedId;
           }
           showToast(t('toastStatusUpdated'));
-        }
-        // /admin buyrug'i orqali ochilganda Telegram ID va Firebase Auth ni tekshirish
-        if (params.get('admin') === '1') {
-          const expectedUid = params.get('uid');
-          const tgUid = state.tgUser && state.tgUser.id ? String(state.tgUser.id) : '';
-          if (expectedUid && tgUid && tgUid === expectedUid) {
-            pendingAdminPrompt = true;
-          } else {
-            state.isAdmin = false;
-            saveAdminSession(false);
-          }
         }
       } catch (e) {}
     }
@@ -2388,7 +2381,7 @@
       document.getElementById('to-step3-btn').textContent = t('toStep3Btn');
       document.getElementById('dropzone-title').textContent = t('dropTitle');
       document.getElementById('dropzone-sub').textContent = t('dropSub');
-      document.getElementById('remove-receipt-btn').textContent = t('removeBtn');
+      const rmBtnEl = document.getElementById('remove-receipt-btn'); if (rmBtnEl) rmBtnEl.textContent = t('removeBtn');
       document.getElementById('submit-order-btn').textContent = t('submitBtn');
       document.getElementById('success-title').textContent = t('successTitle');
       document.getElementById('success-desc').textContent = t('successDesc');
@@ -2882,8 +2875,8 @@
       state.selectedItem = item;
       state.receiptFile = null;
       state.receiptDataUrl = '';
-      document.getElementById('input-receipt').value = '';
-      document.getElementById('receipt-preview-box').classList.remove('show');
+      if (document.getElementById('input-receipt')) document.getElementById('input-receipt').value = '';
+      if (document.getElementById('receipt-preview-box')) document.getElementById('receipt-preview-box').classList.remove('show');
       document.getElementById('dropzone').classList.remove('has-file');
       document.getElementById('step1-error').classList.remove('show');
       document.getElementById('step3-error').classList.remove('show');
@@ -2938,6 +2931,7 @@
       const previewBox = document.getElementById('receipt-preview-box');
       const previewImg = document.getElementById('receipt-preview-img');
       const fileNameEl = document.getElementById('receipt-file-name');
+      if (!previewBox || !previewImg || !fileNameEl) return;
       document.getElementById('step3-error').classList.remove('show');
 
       fileNameEl.textContent = file.name;
@@ -2966,11 +2960,7 @@
 
     function handleSubmitOrder() {
       const errEl = document.getElementById('step3-error');
-      if (!state.receiptFile) {
-        errEl.textContent = t('errReceipt');
-        errEl.classList.add('show');
-        return;
-      }
+      errEl.classList.remove('show');
 
       const phone = document.getElementById('input-phone').value.trim();
       let username = document.getElementById('input-username').value.trim();
@@ -2990,9 +2980,9 @@
         username: username,
         telegramId: tgId,
         cardLabel: cardObj.label + ' (' + cardObj.formatted.slice(-4) + ')',
-        receiptName: state.receiptFile.name,
-        receiptIsImage: Boolean(state.receiptFile.type && state.receiptFile.type.startsWith('image/')),
-        receiptDataUrl: state.receiptDataUrl && state.receiptDataUrl.length < 350000 ? state.receiptDataUrl : '',
+        receiptName: 'Bot chatiga yuboriladi',
+        receiptIsImage: false,
+        receiptDataUrl: '',
         status: 'pending',
         reviewed: false,
         createdAt: nowFormatted()
@@ -3283,17 +3273,19 @@
     document.getElementById('to-step3-btn').addEventListener('click', function () { setStep(3); });
     document.getElementById('back-step2-btn').addEventListener('click', function () { setStep(2); });
 
-    document.getElementById('input-receipt').addEventListener('change', function (e) {
-      if (e.target.files && e.target.files[0]) handleReceiptFile(e.target.files[0]);
-    });
-
-    document.getElementById('remove-receipt-btn').addEventListener('click', function () {
-      state.receiptFile = null;
-      state.receiptDataUrl = '';
-      document.getElementById('input-receipt').value = '';
-      document.getElementById('receipt-preview-box').classList.remove('show');
-      document.getElementById('dropzone').classList.remove('has-file');
-    });
+    const inputReceiptEl = document.getElementById('input-receipt');
+    if (inputReceiptEl) {
+      inputReceiptEl.addEventListener('change', function (e) {
+        if (e.target.files && e.target.files[0]) handleReceiptFile(e.target.files[0]);
+      });
+    }
+    const removeReceiptBtn = document.getElementById('remove-receipt-btn');
+    if (removeReceiptBtn) {
+      removeReceiptBtn.addEventListener('click', function () {
+        state.receiptFile = null;
+        state.receiptDataUrl = '';
+      });
+    }
 
     document.getElementById('submit-order-btn').addEventListener('click', handleSubmitOrder);
     document.getElementById('view-orders-after-btn').addEventListener('click', function () {
@@ -3302,8 +3294,8 @@
     });
 
     initTelegram();
-    initFirebase();
     syncStatusFromUrl();
+    initFirebase();
     applyLanguage(state.lang);
     switchTab(state.activeTab);
   </script>
