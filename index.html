@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Animus Store — Telegram Premium & Stars</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
@@ -1748,7 +1750,15 @@
       STORAGE_KEY: 'animus_store_orders_v1',
       REVIEWS_KEY: 'animus_store_reviews_v1',
       ADMIN_SESSION_KEY: 'animus_store_admin_v1',
-      LANG_KEY: 'animus_store_lang_v1'
+      LANG_KEY: 'animus_store_lang_v1',
+      FIREBASE: {
+        apiKey: "AIzaSyA8DaF9Guv4ltfZakpGroV3bMZX24_OZMg",
+        authDomain: "animus-store.firebaseapp.com",
+        projectId: "animus-store",
+        storageBucket: "animus-store.firebasestorage.app",
+        messagingSenderId: "937528161529",
+        appId: "1:937528161529:web:1aae7df34a724c37521e28"
+      }
     };
 
     const REVIEW_EMOJIS = ['⭐', '🔥', '👍', '❤️', '💯', '🚀', '✨', '👏', '🤝', '💎', '🙏', '😊'];
@@ -2181,6 +2191,7 @@
         });
         if (changed) {
           saveOrders();
+          fbSaveOrderStatus(normalizedId, st);
           state.activeTab = st === 'done' ? 'reviews' : 'orders';
           if (st === 'done') {
             state.reviewDraftOrderId = normalizedId;
@@ -2246,6 +2257,17 @@
 
     function formatSum(value) {
       return Number(value).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' ' + t('currency');
+    }
+
+    function maskAuthor(name) {
+      const raw = String(name || '').trim();
+      if (!raw || raw === CONFIG.ADMIN_DISPLAY_NAME) return raw || 'Mijoz';
+      const hasAt = raw.startsWith('@');
+      const core = hasAt ? raw.slice(1) : raw;
+      if (core.length <= 2) return (hasAt ? '@' : '') + core.charAt(0) + '****';
+      const visibleCount = Math.ceil(core.length / 2);
+      const maskedCount = Math.min(5, Math.max(4, core.length - visibleCount));
+      return (hasAt ? '@' : '') + core.slice(0, visibleCount) + '*'.repeat(maskedCount);
     }
 
     function escapeHtml(str) {
@@ -2365,6 +2387,94 @@
       renderStars();
       renderOrders();
       renderReviews();
+    }
+
+    let db = null;
+
+    function initFirebase() {
+      try {
+        if (typeof firebase === 'undefined' || !CONFIG.FIREBASE || !CONFIG.FIREBASE.projectId) return;
+        if (!firebase.apps.length) {
+          firebase.initializeApp(CONFIG.FIREBASE);
+        }
+        db = firebase.firestore();
+
+        // Real-time reviews sync across all devices
+        db.collection('reviews')
+          .orderBy('createdAtMs', 'desc')
+          .onSnapshot(function (snap) {
+            const list = [];
+            snap.forEach(function (doc) {
+              list.push(doc.data());
+            });
+            state.reviews = list;
+            saveReviews();
+            renderReviews();
+          }, function () {
+            // Offline or permission fallback keeps localStorage reviews
+          });
+
+        // Real-time order status sync (Kutilmoqda -> Tasdiqlandi / Yakunlandi / Rad etildi)
+        db.collection('order_statuses')
+          .onSnapshot(function (snap) {
+            const statusMap = {};
+            snap.forEach(function (doc) {
+              const d = doc.data();
+              if (d && d.status) statusMap[doc.id] = d.status;
+            });
+            let changed = false;
+            state.orders.forEach(function (ord) {
+              const key = String(ord.id || '').replace(/^#/, '');
+              if (key && statusMap[key] && ord.status !== statusMap[key]) {
+                ord.status = statusMap[key];
+                changed = true;
+              }
+            });
+            if (changed) {
+              saveOrders();
+              renderOrders();
+              renderReviews();
+            }
+          }, function () {});
+      } catch (e) {
+        db = null;
+      }
+    }
+
+    function fbSaveOrderStatus(orderId, status) {
+      if (!db || !orderId) return;
+      try {
+        const key = String(orderId).replace(/^#/, '');
+        db.collection('order_statuses').doc(key).set({
+          orderId: orderId,
+          status: status,
+          updatedAt: Date.now()
+        }, { merge: true }).catch(function () {});
+      } catch (e) {}
+    }
+
+    function fbSaveReview(rev) {
+      if (!db || !rev || !rev.id) return;
+      try {
+        db.collection('reviews').doc(rev.id).set(rev).catch(function () {});
+      } catch (e) {}
+    }
+
+    function fbUpdateReply(reviewId, adminReply, adminReplyAt) {
+      if (!db || !reviewId) return;
+      try {
+        db.collection('reviews').doc(reviewId).update({
+          adminReply: adminReply,
+          adminReplyAt: adminReplyAt
+        }).catch(function () {});
+      } catch (e) {}
+    }
+
+    function fbDeleteReview(reviewId) {
+      if (!db || !reviewId) return;
+      try {
+        db.collection('reviews').doc(reviewId).delete().catch(function () {});
+      } catch (e) {}
     }
 
     function initTelegram() {
@@ -2616,7 +2726,7 @@
           <article class="review-card">
             <div class="review-head">
               <div>
-                <div class="review-author">${escapeHtml(rev.author)}</div>
+                <div class="review-author">${escapeHtml(maskAuthor(rev.author))}</div>
                 <div class="review-meta">${escapeHtml(rev.itemTitle)} · ${escapeHtml(rev.createdAt)}</div>
               </div>
               ${starRowSvg(rev.rating)}
@@ -2812,6 +2922,7 @@
 
       state.orders.unshift(order);
       saveOrders();
+      fbSaveOrderStatus(order.id, 'pending');
       sendOrderToBot(order);
       renderOrders();
 
@@ -2883,6 +2994,7 @@
         if (ord) {
           ord.status = st;
           saveOrders();
+          fbSaveOrderStatus(ord.id, st);
           renderOrders();
           renderReviews();
           showToast(t('toastStatusUpdated'));
@@ -2941,19 +3053,22 @@
         const ord = state.orders.find(function (o) { return o.id === state.reviewDraftOrderId; });
         if (!ord || ord.status !== 'done' || ord.reviewed) return;
 
-        state.reviews.unshift({
+        const newRev = {
           id: 'REV-' + Date.now(),
           orderId: ord.id,
           itemTitle: ord.itemTitle,
-          author: ord.username || (state.tgUser && state.tgUser.first_name) || 'Mijoz',
+          author: maskAuthor(ord.username || (state.tgUser && state.tgUser.first_name) || 'Mijoz'),
           rating: state.selectedRating,
           text: body,
           createdAt: nowFormatted(),
+          createdAtMs: Date.now(),
           adminReply: '',
           adminReplyAt: ''
-        });
+        };
+        state.reviews.unshift(newRev);
         ord.reviewed = true;
         saveReviews();
+        fbSaveReview(newRev);
         saveOrders();
         state.selectedRating = 5;
         state.reviewDraftOrderId = '';
@@ -2986,6 +3101,7 @@
           rev.adminReply = inp.value.trim();
           rev.adminReplyAt = rev.adminReply ? nowFormatted() : '';
           saveReviews();
+          fbUpdateReply(rid, rev.adminReply, rev.adminReplyAt);
           state.replyingReviewId = '';
           renderReviews();
           showToast(t('toastReplySaved'));
@@ -2998,6 +3114,7 @@
         const rid = delRev.dataset.rid;
         state.reviews = state.reviews.filter(function (r) { return r.id !== rid; });
         saveReviews();
+        fbDeleteReview(rid);
         renderReviews();
         return;
       }
@@ -3055,6 +3172,7 @@
     });
 
     initTelegram();
+    initFirebase();
     syncStatusFromUrl();
     applyLanguage(state.lang);
     switchTab(state.activeTab);
