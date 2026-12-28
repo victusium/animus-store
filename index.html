@@ -2415,6 +2415,8 @@
     let db = null;
     let auth = null;
     let pendingAdminPrompt = false;
+    let adminOrdersUnsub = null;
+    let adminOrders = [];
 
     function openAdminAuthModal() {
       const m = document.getElementById('admin-auth-modal');
@@ -2444,11 +2446,13 @@
                 saveAdminSession(true);
                 pendingAdminPrompt = false;
                 closeAdminAuthModal();
+                startAdminOrdersListener();
                 updateAdminUI();
                 renderOrders();
                 renderReviews();
               }
             } else {
+              stopAdminOrdersListener();
               if (state.isAdmin) {
                 state.isAdmin = false;
                 saveAdminSession(false);
@@ -2505,6 +2509,54 @@
       }
     }
 
+    function startAdminOrdersListener() {
+      if (!db || !auth || !auth.currentUser || adminOrdersUnsub) return;
+      try {
+        adminOrdersUnsub = db.collection('orders')
+          .orderBy('createdAtMs', 'desc')
+          .onSnapshot(function (snap) {
+            const list = [];
+            snap.forEach(function (doc) {
+              list.push(doc.data());
+            });
+            adminOrders = list;
+            renderOrders();
+          }, function () {});
+      } catch (e) {}
+    }
+
+    function stopAdminOrdersListener() {
+      if (adminOrdersUnsub) {
+        try { adminOrdersUnsub(); } catch (e) {}
+        adminOrdersUnsub = null;
+      }
+      adminOrders = [];
+    }
+
+    function fbSaveOrder(order) {
+      if (!db || !order || !order.id) return;
+      try {
+        const key = String(order.id).replace(/^#/, '');
+        const clean = {
+          id: order.id,
+          category: order.category || '',
+          itemTitle: order.itemTitle || '',
+          itemBadge: order.itemBadge || '',
+          price: Number(order.price || 0),
+          phone: order.phone || '',
+          username: order.username || '',
+          telegramId: order.telegramId || '',
+          cardLabel: order.cardLabel || '',
+          receiptName: order.receiptName || 'Bot chatiga yuboriladi',
+          status: 'pending',
+          reviewed: false,
+          createdAt: order.createdAt || '',
+          createdAtMs: Number(order.createdAtMs || Date.now())
+        };
+        db.collection('orders').doc(key).set(clean).catch(function () {});
+      } catch (e) {}
+    }
+
     function fbSaveOrderStatus(orderId, status) {
       if (!db || !orderId) return;
       if (auth && !auth.currentUser) return;
@@ -2517,6 +2569,9 @@
         }, { merge: true }).catch(function () {
           showToast('Ruxsat yo\'q: Admin sifatida kiring.');
         });
+        db.collection('orders').doc(key).update({
+          status: status
+        }).catch(function () {});
       } catch (e) {}
     }
 
@@ -2553,7 +2608,8 @@
       if (auth && !auth.currentUser) return;
       try {
         const key = String(orderId).replace(/^#/, '');
-        db.collection('order_statuses').doc(key).delete().catch(function () {
+        db.collection('order_statuses').doc(key).delete().catch(function () {});
+        db.collection('orders').doc(key).delete().catch(function () {
           showToast('Ruxsat yo\'q: Admin sifatida kiring.');
         });
       } catch (e) {}
@@ -2642,7 +2698,16 @@
       const container = document.getElementById('orders-container');
       const badge = document.getElementById('order-badge');
       const totalLabel = document.getElementById('orders-total-label');
-      const count = state.orders.length;
+      const displayOrders = (function () {
+        if (!state.isAdmin) return state.orders;
+        const map = new Map();
+        adminOrders.forEach(function (o) { if (o && o.id) map.set(o.id, o); });
+        state.orders.forEach(function (o) { if (o && o.id && !map.has(o.id)) map.set(o.id, o); });
+        return Array.from(map.values()).sort(function (a, b) {
+          return Number(b.createdAtMs || 0) - Number(a.createdAtMs || 0);
+        });
+      })();
+      const count = displayOrders.length;
 
       totalLabel.textContent = t('countSuffix') ? count + ' ' + t('countSuffix') : String(count);
       if (count > 0) {
@@ -2672,7 +2737,7 @@
         return;
       }
 
-      container.innerHTML = state.orders.map(function (ord) {
+      container.innerHTML = displayOrders.map(function (ord) {
         const meta = statusMeta(ord.status || 'pending');
         const showRate = ord.status === 'done' && !ord.reviewed;
         const showRated = ord.status === 'done' && ord.reviewed;
@@ -2997,12 +3062,13 @@
         receiptDataUrl: '',
         status: 'pending',
         reviewed: false,
-        createdAt: nowFormatted()
+        createdAt: nowFormatted(),
+        createdAtMs: Date.now()
       };
 
       state.orders.unshift(order);
       saveOrders();
-      fbSaveOrderStatus(order.id, 'pending');
+      fbSaveOrder(order);
       sendOrderToBot(order);
       renderOrders();
 
@@ -3193,6 +3259,7 @@
       if (delOrd && state.isAdmin) {
         const oid = delOrd.dataset.oid;
         state.orders = state.orders.filter(function (o) { return o.id !== oid; });
+        adminOrders = adminOrders.filter(function (o) { return o.id !== oid; });
         saveOrders();
         fbDeleteOrderStatus(oid);
         renderOrders();
@@ -3246,6 +3313,7 @@
           pendingAdminPrompt = false;
           document.getElementById('admin-auth-pass').value = '';
           closeAdminAuthModal();
+          startAdminOrdersListener();
           updateAdminUI();
           renderOrders();
           renderReviews();
@@ -3265,6 +3333,7 @@
       state.isAdmin = false;
       state.replyingReviewId = '';
       saveAdminSession(false);
+      stopAdminOrdersListener();
       if (auth && auth.currentUser) {
         auth.signOut().catch(function () {});
       }
