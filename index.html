@@ -3136,15 +3136,19 @@
       if (statusBtn && state.isAdmin) {
         const oid = statusBtn.dataset.oid;
         const st = statusBtn.dataset.status;
-        const ord = state.orders.find(function (o) { return o.id === oid; });
-        if (ord) {
-          ord.status = st;
+        const localOrd = state.orders.find(function (o) { return o.id === oid; });
+        const adminOrd = adminOrders.find(function (o) { return o.id === oid; });
+        if (localOrd) {
+          localOrd.status = st;
           saveOrders();
-          fbSaveOrderStatus(ord.id, st);
-          renderOrders();
-          renderReviews();
-          showToast(t('toastStatusUpdated'));
         }
+        if (adminOrd) {
+          adminOrd.status = st;
+        }
+        fbSaveOrderStatus(oid, st);
+        renderOrders();
+        renderReviews();
+        showToast(t('toastStatusUpdated'));
         return;
       }
 
